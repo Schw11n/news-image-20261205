@@ -55,7 +55,15 @@ def rule(draw, x, y, w, fill=(0, 0, 0), width=2):
 
 
 def illustration(draw, box, kind):
-    """Small flat drawn scene per story, scaled to fit its box."""
+    """Editorial illustration per story, one coherent flat style.
+
+    Bold two-tone silhouettes on a warm paper palette, with one accent
+    colour per story: orange fire, teal sea, gold dome, ochre pit,
+    red warning. Every scene is drawn to be read at a glance: a truck
+    in a burning tunnel, a jet over the sea with a rescue raft, a
+    Kyiv skyline under a missile streak, a terraced open-pit mine,
+    nuclear cooling towers under an atom sign.
+    """
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
 
@@ -68,35 +76,139 @@ def illustration(draw, box, kind):
     def rect(fx0, fy0, fx1, fy1, fill):
         draw.rectangle([px(fx0, fy0), px(fx1, fy1)], fill=fill)
 
-    draw.rectangle(box, fill=(232, 234, 238), outline=(120, 120, 120), width=2)
+    def ell(fx0, fy0, fx1, fy1, fill=None, outline=None, width=2):
+        draw.ellipse([px(fx0, fy0), px(fx1, fy1)], fill=fill, outline=outline, width=width)
+
+    def line(points, fill, width=3):
+        draw.line([px(a, b) for a, b in points], fill=fill, width=width)
+
+    # paper frame
+    draw.rectangle(box, fill=(238, 232, 216), outline=(20, 20, 20), width=2)
     if kind == "tunnel":
-        rect(0, 0.45, 1, 1, (60, 60, 66))
-        draw.pieslice([px(0.2, 0.05), px(0.8, 1.05)], 180, 360, fill=(90, 90, 96))
-        poly([(0.35, 1), (0.45, 0.35), (0.55, 1)], (214, 90, 30))
-        poly([(0.55, 1), (0.68, 0.25), (0.8, 1)], (230, 140, 40))
-        rect(0.1, 0.85, 0.9, 0.92, (240, 200, 60))
+        # night sky glow above the tunnel mouth, dark arch, road
+        rect(0, 0, 1, 0.42, (38, 34, 44))
+        ell(0.40, 0.04, 0.70, 0.32, fill=(230, 120, 30))
+        ell(0.46, 0.10, 0.64, 0.28, fill=(245, 180, 60))
+        # tunnel mouth arch
+        draw.pieslice([px(0.08, 0.18), px(0.92, 1.15)], 180, 360, fill=(24, 22, 30))
+        draw.arc([px(0.08, 0.18), px(0.92, 1.15)], 180, 360, fill=(245, 180, 60), width=4)
+        # road + centre dashes
+        poly([(0.30, 1.0), (0.44, 0.42), (0.56, 0.42), (0.70, 1.0)], (52, 50, 58))
+        for i, fy in enumerate((0.55, 0.68, 0.82)):
+            fw = 0.012 + i * 0.008
+            rect(0.5 - fw, fy, 0.5 + fw, fy + 0.05, (245, 220, 120))
+        # truck silhouette inside the arch
+        rect(0.36, 0.52, 0.62, 0.78, (18, 18, 22))
+        rect(0.56, 0.58, 0.64, 0.78, (18, 18, 22))
+        rect(0.57, 0.61, 0.63, 0.68, (150, 200, 220))
+        ell(0.40, 0.74, 0.46, 0.82, fill=(10, 10, 12))
+        ell(0.54, 0.74, 0.60, 0.82, fill=(10, 10, 12))
+        # flames licking from the truck bed
+        poly([(0.38, 0.56), (0.44, 0.28), (0.48, 0.56)], (230, 90, 20))
+        poly([(0.47, 0.56), (0.53, 0.22), (0.59, 0.56)], (245, 160, 40))
+        poly([(0.56, 0.56), (0.62, 0.34), (0.66, 0.56)], (230, 90, 20))
+        ell(0.46, 0.44, 0.56, 0.56, fill=(250, 210, 90))
+        # smoke curls rising out of the mouth
+        ell(0.30, 0.06, 0.44, 0.22, fill=(120, 116, 120))
+        ell(0.52, 0.02, 0.68, 0.18, fill=(150, 146, 150))
+        ell(0.68, 0.10, 0.80, 0.24, fill=(120, 116, 120))
+        # headlights of a car escaping, bottom left
+        ell(0.10, 0.86, 0.15, 0.92, fill=(250, 240, 160))
+        ell(0.18, 0.86, 0.23, 0.92, fill=(250, 240, 160))
     elif kind == "jet":
-        poly([(0.05, 0.65), (0.5, 0.45), (0.95, 0.55), (0.5, 0.7)], (70, 90, 130))
-        poly([(0.42, 0.45), (0.52, 0.15), (0.58, 0.45)], (70, 90, 130))
-        draw.ellipse([px(0.82, 0.5), px(0.9, 0.6)], fill=(200, 220, 240))
-        for i, fx in enumerate((0.1, 0.4, 0.65)):
-            draw.ellipse([px(fx, 0.15 + i * 0.07), px(fx + 0.18, 0.3 + i * 0.07)],
-                         outline=(150, 170, 200), width=3)
+        # sky, sun, sea
+        rect(0, 0, 1, 0.58, (168, 205, 228))
+        ell(0.76, 0.06, 0.92, 0.26, fill=(250, 200, 90))
+        rect(0, 0.58, 1, 1, (32, 88, 112))
+        for i, fy in enumerate((0.66, 0.76, 0.88)):
+            line([(0.05, fy), (0.35, fy + 0.03), (0.65, fy), (0.95, fy + 0.03)],
+                 (200, 225, 235), width=3)
+        # contrail
+        line([(0.02, 0.18), (0.30, 0.30), (0.52, 0.38)], (255, 255, 255), width=4)
+        # F-16 silhouette, banking, nose right
+        poly([(0.30, 0.40), (0.78, 0.30), (0.86, 0.36), (0.52, 0.50),
+              (0.34, 0.50)], (52, 62, 78))
+        poly([(0.48, 0.38), (0.56, 0.14), (0.62, 0.38)], (52, 62, 78))
+        poly([(0.52, 0.50), (0.58, 0.62), (0.64, 0.50)], (52, 62, 78))
+        poly([(0.30, 0.40), (0.36, 0.28), (0.42, 0.42)], (52, 62, 78))
+        ell(0.66, 0.32, 0.74, 0.40, fill=(120, 190, 220))
+        # parachute + pilot descending
+        line([(0.16, 0.30), (0.20, 0.44)], (200, 60, 40), width=3)
+        draw.pieslice([px(0.10, 0.16), px(0.26, 0.34)], 180, 360, fill=(215, 70, 35))
+        ell(0.18, 0.42, 0.22, 0.48, fill=(20, 20, 20))
+        # orange rescue raft on the sea
+        ell(0.62, 0.82, 0.86, 0.94, fill=(230, 100, 25))
+        ell(0.66, 0.85, 0.82, 0.91, fill=(32, 88, 112))
+        ell(0.72, 0.80, 0.76, 0.86, fill=(20, 20, 20))
     elif kind == "city":
-        for bx, bh in ((0.05, 0.55), (0.28, 0.75), (0.5, 0.4), (0.68, 0.65), (0.85, 0.5)):
-            rect(bx, 1 - bh, bx + 0.14, 1, (90, 100, 120))
-        poly([(0.45, 0.2), (0.58, 0.45), (0.32, 0.45)], (214, 90, 30))
-        draw.ellipse([px(0.78, 0.12), px(0.92, 0.32)], fill=(230, 140, 40))
+        # dusk sky, sun low, Kyiv skyline with gold-domed church
+        rect(0, 0, 1, 0.55, (232, 178, 120))
+        ell(0.70, 0.08, 0.88, 0.30, fill=(250, 220, 130))
+        rect(0.04, 0.52, 0.20, 1, (70, 70, 88))
+        rect(0.22, 0.38, 0.38, 1, (52, 54, 72))
+        rect(0.40, 0.58, 0.56, 1, (70, 70, 88))
+        rect(0.58, 0.44, 0.74, 1, (52, 54, 72))
+        rect(0.76, 0.60, 0.92, 1, (70, 70, 88))
+        # lit windows
+        for bx, by in ((0.08, 0.62), (0.26, 0.50), (0.44, 0.68), (0.62, 0.56), (0.80, 0.70)):
+            rect(bx, by, bx + 0.05, by + 0.07, (250, 210, 110))
+            rect(bx + 0.08, by + 0.12, bx + 0.13, by + 0.19, (250, 210, 110))
+        # gold-domed church between the blocks
+        poly([(0.46, 0.58), (0.52, 0.44), (0.58, 0.58)], (240, 190, 60))
+        ell(0.48, 0.34, 0.56, 0.46, fill=(240, 190, 60))
+        rect(0.51, 0.26, 0.53, 0.36, (240, 190, 60))
+        # missile streak + burst over the mall (right block)
+        line([(0.10, 0.06), (0.66, 0.42)], (200, 60, 40), width=5)
+        line([(0.14, 0.12), (0.66, 0.42)], (255, 255, 255), width=2)
+        poly([(0.62, 0.30), (0.70, 0.40), (0.78, 0.32), (0.74, 0.46),
+              (0.82, 0.48), (0.72, 0.54), (0.74, 0.64), (0.64, 0.56),
+              (0.56, 0.62), (0.60, 0.50), (0.52, 0.46), (0.60, 0.40)],
+             (245, 160, 40))
+        ell(0.64, 0.40, 0.72, 0.50, fill=(250, 210, 90))
+        # smoke column
+        ell(0.66, 0.50, 0.78, 0.66, fill=(120, 116, 120))
+        ell(0.70, 0.60, 0.84, 0.78, fill=(150, 146, 150))
     elif kind == "mine":
-        poly([(0.05, 1), (0.35, 0.2), (0.65, 1)], (150, 120, 80))
-        poly([(0.4, 1), (0.62, 0.35), (0.9, 1)], (120, 95, 60))
-        rect(0.3, 0.45, 0.42, 0.65, (60, 60, 66))
+        # desert sky, sun, terraced open pit
+        rect(0, 0, 1, 0.30, (240, 200, 130))
+        ell(0.08, 0.05, 0.22, 0.22, fill=(250, 180, 70))
+        poly([(0, 0.30), (1, 0.30), (0.86, 1), (0.14, 1)], (198, 140, 70))
+        poly([(0.14, 0.42), (0.86, 0.42), (0.80, 0.58), (0.20, 0.58)], (172, 112, 52))
+        poly([(0.20, 0.58), (0.80, 0.58), (0.74, 0.74), (0.26, 0.74)], (150, 92, 42))
+        poly([(0.26, 0.74), (0.74, 0.74), (0.68, 0.90), (0.32, 0.90)], (128, 76, 34))
+        poly([(0.32, 0.90), (0.68, 0.90), (0.60, 1), (0.40, 1)], (104, 60, 28))
+        # haul road switchbacks + truck
+        line([(0.16, 0.44), (0.84, 0.44)], (240, 210, 140), width=4)
+        line([(0.22, 0.60), (0.78, 0.60)], (240, 210, 140), width=4)
+        rect(0.44, 0.36, 0.56, 0.44, (30, 30, 34))
+        ell(0.46, 0.43, 0.49, 0.47, fill=(20, 20, 20))
+        ell(0.52, 0.43, 0.55, 0.47, fill=(20, 20, 20))
+        # dust plume and a second truck at the pit floor
+        ell(0.58, 0.40, 0.68, 0.48, fill=(220, 190, 140))
+        rect(0.44, 0.92, 0.56, 0.99, (30, 30, 34))
     elif kind == "atom":
-        cx, cy = 0.5, 0.5
-        draw.ellipse([px(cx - 0.07, cy - 0.12), px(cx + 0.07, cy + 0.12)], fill=(214, 90, 30))
-        for ang in (0, 60, 120):
-            draw.arc([px(cx - 0.38, cy - 0.28), px(cx + 0.38, cy + 0.28)],
-                     ang, ang + 180, fill=(70, 90, 130), width=4)
+        # pale sky, two cooling towers, atom emblem, warning triangle
+        rect(0, 0, 1, 0.62, (196, 214, 228))
+        ell(0.72, 0.06, 0.90, 0.26, fill=(250, 210, 110))
+        # left tower (hyperboloid silhouette)
+        poly([(0.10, 0.30), (0.30, 0.30), (0.26, 0.62), (0.34, 1),
+              (0.06, 1), (0.14, 0.62)], (120, 128, 140))
+        # right tower, slightly behind
+        poly([(0.44, 0.36), (0.62, 0.36), (0.58, 0.66), (0.66, 1),
+              (0.40, 1), (0.48, 0.66)], (96, 104, 116))
+        # steam from the towers
+        ell(0.14, 0.14, 0.26, 0.28, fill=(255, 255, 255))
+        ell(0.48, 0.20, 0.60, 0.34, fill=(255, 255, 255))
+        ell(0.22, 0.08, 0.32, 0.20, fill=(235, 235, 235))
+        # ground + fence
+        rect(0, 0.92, 1, 1, (70, 72, 60))
+        for fx in (0.08, 0.28, 0.48, 0.68, 0.88):
+            line([(fx, 0.78), (fx, 0.92)], (50, 50, 44), width=2)
+        line([(0.02, 0.82), (0.98, 0.82)], (50, 50, 44), width=2)
+        # red warning triangle with atom dot
+        poly([(0.76, 0.66), (0.96, 0.94), (0.66, 0.94)], (200, 50, 35))
+        poly([(0.78, 0.72), (0.90, 0.90), (0.72, 0.90)], (250, 248, 242))
+        ell(0.78, 0.80, 0.84, 0.88, fill=(200, 50, 35))
     else:  # "court"
         for i in range(3):
             rect(0.15 + i * 0.28, 0.35, 0.23 + i * 0.28, 0.85, (90, 100, 120))
@@ -148,7 +260,7 @@ def build():
     d.text((32, y + 8), "Source: China state media / Horizon - 5 Dec 2026",
            font=font(SANS, 16), fill=grey)
     illustration(d, (668, 168, 992, 400), "tunnel")
-    d.text((668, 408), "A highway tunnel in Fujian, China.",
+    d.text((668, 408), "Illustration: a highway tunnel in Fujian, China.",
            font=font(SANS, 14), fill=grey)
     rule(d, 32, 456, 960, width=2)
 
