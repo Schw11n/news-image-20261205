@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261205/Schw11n/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/Schw11n/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-A deterministic, offline Python program that draws a newspaper front page summing up the world news of Saturday 5 December 2026 in a single 1024x1024 PNG: the Fujian tunnel fire as lead story, plus the F-16 crash over the Strait of Hormuz, the Kyiv missile strike, the Reko Diq mine attack, the Sarov nuclear-centre blast, and a markets strip — every story sourced and dated on the page.
+A deterministic, offline Python program that writes a newspaper front page summing up the world news of Saturday 5 December 2026 in a single 1024x1024 PNG: the Fujian tunnel fire as lead story, plus the F-16 crash over the Strait of Hormuz, the Kyiv missile strike, the Reko Diq mine attack, the Sarov nuclear-centre blast, and a markets strip — every story sourced and dated on the page. `main.py` is standard library only and copies the image held in the repo (`entry.png`) to `/output/entry.png`, as the bounty rules require; `generate_image.py` is the Pillow program that drew that image locally (run it to regenerate `entry.png`).
 
 ## Run it
 
