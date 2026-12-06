@@ -24,6 +24,29 @@ republication — not a Dec-5 event), the Dec-4 Madagascar warrant
 (first reported Dec 4, republished Dec 5), the Dec-3 Rubkona raid.
 Strip, pins, cards, geometry unchanged.
 
+v11.2 (see V5_SUBMISSION.md v11.2 notes for evidence): replaces the
+last two Dec-4-based stories with Dec-5-OCCURRED hard news, nothing
+else. 1: the Fujian tunnel fire started 23:50 Fri Dec 4 — replaced by
+China's Tianwen-2 sampling asteroid Kamo'oalewa (CNSA / China Daily;
+contact 11:59 Beijing = 03:59 UTC Sat Dec 5; first asteroid sample by
+China, third nation to sample an asteroid; smallest body ever
+sampled). New "asteroid" illustration; pin moves Fujian -> Beijing
+(CNSA announcement; the sampling itself was in deep space). 4: the
+Reko Diq siege began the night of Dec 4/5 — replaced by the Myanmar
+monks' march in Naypyidaw against the ICJ's Rohingya genocide ruling
+(AP, Sat Dec 5; photos captioned Dec 5). Reuses the "protest"
+illustration; pin moves Reko Diq -> Naypyidaw (96.2, 19.8), leaving
+the Gulf cluster (pin 4 keeps radius 6 by number). Both replacements
+stay in Asia, so the strip is unchanged. Rejected in the v11.2 round:
+TSMC Arizona groundbreaking (Reuters dateline PHOENIX, Dec 4 — the
+ceremony was Friday), Lagarde as WEF chair (Xinhua dateline GENEVA,
+Dec 4 — the board voted Friday), the Ukraine/Poland sabotage-network
+announcement (SBU, Friday Dec 4), lenacapavir in Zambia (arrived
+Wed Nov 25), the AfD Saxony-Anhalt premier push (the vote is Tuesday
+Dec 8, not Dec 5). Card 3's Ukraine strikes began overnight Dec 4-5
+and ran into Saturday — the one remaining cross-midnight item, kept
+and recorded honestly.
+
 v11 changes over v10 (see V5_SUBMISSION.md v11 notes for evidence):
 - Cards: 5 Hezbollah -> Bitcoin (chart illustration, Barron's / CoinDesk,
   CONFIRMED); 7 England WC -> Fort Hood execution (forthood illustration,
@@ -137,10 +160,12 @@ named on the page (cards: "Sat 5 Dec · <outlet>"; list: "(<outlet>,
 5 Dec)"). Market figures are the Friday 4 Dec close, labelled as such.
 Flat editorial-illustration style, no photos. Cards are numbered 1-11
 in display order and the text list 12-34 sequentially (no jumps).
-Date-clean (verified by web search, 6 Dec 2026): every story happened
-or was first reported Sat 5 Dec 2026 in some time zone — see the v9
-notes in V5_SUBMISSION.md for the first-report evidence per item,
-including the two kept headliners (#1 Fujian, #4 Reko Diq).
+Date-clean (verified by web search, 6-7 Dec 2026): every story
+HAPPENED Sat 5 Dec 2026 in some time zone except card 3, whose
+strikes began overnight Dec 4-5 and ran into Saturday — see the
+v11.2 notes in V5_SUBMISSION.md for the evidence per item. The two
+former keep-tier headliners (#1 Fujian, #4 Reko Diq) were replaced
+in v11.2.
 
 Deterministic, offline, stdlib + Pillow only. Writes a 1024x1024 PNG.
 No network, no clock, no randomness: running it twice produces
@@ -591,6 +616,33 @@ def illustration(draw, box, kind):
         # red down arrow at the end of the line
         line([(0.90, 0.62), (0.90, 0.82)], (240, 70, 50), width=4)
         poly([(0.84, 0.78), (0.96, 0.78), (0.90, 0.92)], (240, 70, 50))
+    elif kind == "asteroid":
+        # deep space: dark sky, stars, small blue Earth, grey asteroid
+        # right, probe with sampling arm touching it. All coords in [0,1].
+        rect(0, 0, 1, 1, (16, 26, 46))
+        for sx, sy in ((0.06, 0.10), (0.16, 0.04), (0.28, 0.14), (0.36, 0.06),
+                       (0.52, 0.10), (0.66, 0.05), (0.78, 0.16), (0.90, 0.08),
+                       (0.10, 0.30), (0.24, 0.24), (0.56, 0.22), (0.94, 0.30)):
+            ell(sx - 0.006, sy - 0.010, sx + 0.006, sy + 0.010, fill=(255, 255, 255))
+        # small blue Earth, top-left
+        ell(0.05, 0.05, 0.13, 0.19, fill=(52, 110, 160))
+        ell(0.07, 0.08, 0.10, 0.12, fill=(90, 160, 110))
+        # asteroid: irregular grey-brown rock, right
+        poly([(0.64, 0.52), (0.72, 0.40), (0.84, 0.38), (0.93, 0.50),
+              (0.97, 0.66), (0.89, 0.84), (0.76, 0.88), (0.65, 0.76)],
+             (150, 140, 125))
+        ell(0.73, 0.56, 0.79, 0.64, fill=(120, 110, 95))
+        ell(0.85, 0.66, 0.90, 0.73, fill=(120, 110, 95))
+        ell(0.68, 0.70, 0.73, 0.77, fill=(135, 125, 110))
+        # probe: body + solar panels, left, sampling arm reaching the rock
+        rect(0.24, 0.34, 0.38, 0.40, (60, 110, 190))
+        rect(0.38, 0.30, 0.50, 0.44, (200, 205, 210))
+        rect(0.50, 0.34, 0.64, 0.40, (60, 110, 190))
+        line([(0.44, 0.44), (0.60, 0.56)], (200, 205, 210), width=3)
+        ell(0.59, 0.53, 0.64, 0.60, fill=(240, 190, 80))
+        # dust kicked up at the contact point
+        ell(0.62, 0.58, 0.65, 0.62, fill=(255, 255, 255))
+        ell(0.66, 0.62, 0.68, 0.65, fill=(250, 210, 110))
     else:  # "court": columns + pediment, justice
         for i in range(3):
             rect(0.15 + i * 0.28, 0.35, 0.23 + i * 0.28, 0.85, (90, 100, 120))
@@ -606,13 +658,13 @@ def illustration(draw, box, kind):
 # OFFICIAL, red REPORTED / CLAIM). tag: confidence tag at the card's
 # bottom right.
 CARDS = [
-    dict(num=1, size="big", kind="tunnel",
-         kicker="ASIA · CHINA · DISASTER",
-         head="Tunnel truck fire kills 26 in Fujian",
-         body=("A truck fire in a highway tunnel in Fujian killed 26 people, "
-               "state media reported; the blaze trapped vehicles inside."),
-         src="China state media",
-         status="CONFIRMED — 26 DEAD", color="green", tag="CONFIRMED"),
+    dict(num=1, size="big", kind="asteroid",
+         kicker="ASIA · CHINA · SPACE",
+         head="China takes first asteroid sample",
+         body=("Tianwen-2 touched asteroid Kamo'oalewa and lifted off with "
+               "samples, making China the third nation to sample an asteroid."),
+         src="CNSA / China Daily",
+         status="CONFIRMED — FIRST SAMPLE", color="green", tag="CONFIRMED"),
     dict(num=2, size="big", kind="jet",
          kicker="MIDDLE EAST · STRAIT OF HORMUZ · MILITARY",
          head="Iran claims US jet downed by friendly fire",
@@ -628,12 +680,12 @@ CARDS = [
                "on Saturday, killing at least 12, Ukrainian officials said."),
          src="Reuters",
          status="CONFIRMED — 12 KILLED", color="green", tag="CONFIRMED"),
-    dict(num=4, size="small", kind="mine",
-         kicker="ASIA · PAKISTAN · SECURITY",
-         head="Reko Diq siege ends; 8 hostages dead",
-         body="Siege ends: eight hostages, seven gunmen dead; 1,000 staff evacuated.",
-         src="BBC News",
-         status="CONFIRMED — 8 HOSTAGES DEAD", color="green", tag="CONFIRMED"),
+    dict(num=4, size="small", kind="protest",
+         kicker="ASIA · MYANMAR · PROTEST",
+         head="Myanmar monks march against ICJ verdict",
+         body="Monks marched in Naypyidaw against the ICJ's Rohingya genocide ruling.",
+         src="AP",
+         status="REPORTED — RALLY IN NAYPYITAW", color="red", tag="REPORTED"),
     dict(num=5, size="small", kind="chart",
          kicker="UNITED STATES · MARKETS · FINANCE",
          head="Bitcoin falls 17% to $42,300",
@@ -858,17 +910,19 @@ CONTINENTS = [
 # centre inverse-projects to (72.5, 26.5) — in Pakistan, per the
 # brief's direction; pin 8's to ~(59.5, 12) — Arabian Sea, the
 # cluster forces a long leader, but it is adjacent sea, not land.
-# v11: pins 5 and 7 move with the promoted cards — 5 Beirut -> New York
-# (Bitcoin: USD price / Barron's US reporting, as counted in v10; the
-# New York pin sits on the financial centre's coast), 7 London -> Fort
-# Hood, Texas. Both true spots are on land with no offset needed; the
-# Gulf cluster (2/4/8) is untouched. Leaders are drawn in a separate
+# v11.2: pins 1 and 4 move with the replaced cards — 1 Fujian ->
+# Beijing (Tianwen-2: CNSA announced the sampling from Beijing; the
+# sampling itself was in deep space at Kamo'oalewa, so the pin marks
+# the earthly anchor, as the Bitcoin pin marks New York), 4 Reko Diq
+# -> Naypyidaw. Both true spots are on land with no offset needed.
+# Pin 4 leaves the Gulf cluster but keeps radius 6 by number; the
+# closest pair is still 2-8 at 12.1px. Leaders are drawn in a separate
 # first pass so no leader is ever drawn over a pin circle (thin, width 1).
 PINS = [
-    (1, 119, 26, (0, 0), False),     # Fujian, China
+    (1, 116.4, 39.9, (0, 0), False),  # Beijing (Tianwen-2 / CNSA announcement; sampling in space)
     (2, 56, 26, (-2, -4), True),     # Strait of Hormuz (drawn on the Gulf's north shore)
     (3, 30, 50, (0, 0), False),      # Kyiv
-    (4, 62, 29, (8, 2), True),       # Reko Diq, Balochistan, Pakistan
+    (4, 96.2, 19.8, (0, 0), False),  # Naypyidaw, Myanmar (ICJ protest rally)
     (5, -74.0, 40.7, (0, 0), False),  # New York (Bitcoin / US markets)
     (6, -118.7, 34.3, (0, 0), False),  # Simi Valley, California (Reagan Forum)
     (7, -97.8, 31.1, (0, 0), False),  # Fort Hood, Texas
@@ -1208,6 +1262,8 @@ def build():
     # --- counts as Asia by first-named party / Yonhap dateline; card 5
     # --- (Bitcoin, placeless global market) counts as N. America by USD
     # --- price / Barron's US reporting (pin: New York).
+    # --- v11.2: card 1 Fujian -> Tianwen-2 (still Asia/China), card 4
+    # --- Reko Diq -> Myanmar rally (still Asia) — counts unchanged.
     strip_y = max(map_end, items_end) + 8
     d.text((M, strip_y), "BY CONTINENT — ", font=font(SANS_B, 11), fill=red)
     strip_txt = ("ASIA 17 · EUROPE 6 · N. AMERICA 5 · AFRICA 4 · "
