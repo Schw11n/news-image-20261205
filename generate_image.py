@@ -1,11 +1,42 @@
 #!/usr/bin/env python3
-"""Sum up 5 December 2026 world news in one image — v10: card 10 now
-cites MercoPress / AP (CONFIRMED stands: AP's Dec 5 Buenos Aires piece
-covers the summit and its joint statement); orphan "Dec)" wraps killed
-in the also-list (11 items trimmed to 2 lines); small-card illustrations
-raised 34px -> 54px, big row tightened (lead images 88 -> 78); map
-enlarged 140 -> 195px with a BY CONTINENT strip (6 continents, ME
-folded into Asia, counts sum to 34) filling the space below it.
+"""Sum up 5 December 2026 world news in one image — v11: hard news back
+to high weight (Fort Hood + Bitcoin promoted to pictured cards 7 and 5;
+routine league results 12/19/22 and the two remaining sports items 17/28
+replaced by verified Dec-5 hard news; sports 6 -> 1) and 300px legibility
+(also-list and card bodies in the timeline's compact sans, ink deepened
+to #111). No layout/geometry change: same boxes, same map, same strip
+position, same DATE CHECK, same footer. A half-step stroke (stroke_width
+1) was tried for the 10px text and REJECTED — PIL renders it as an
+unreadable black blob at 10px (verified with a test render); bold bodies
+were also rejected (SERIF_B 10 pushes cards 5/9/11 to 3 lines).
+
+v11 changes over v10 (see V5_SUBMISSION.md v11 notes for evidence):
+- Cards: 5 Hezbollah -> Bitcoin (chart illustration, Barron's / CoinDesk,
+  CONFIRMED); 7 England WC -> Fort Hood execution (forthood illustration,
+  CNN / Reuters, CONFIRMED). Both demoted cards move to the also-list
+  (England WC as item 30, Hezbollah as item 31).
+- List: 12 Hull, 19 Chelsea, 22 Schick, 17 Ghana/S. Africa, 28 Haaser
+  replaced by verified Dec-5 hard news: 12 Zaporizhzhia plant back on
+  grid (Kyiv Post), 17 Sudan drone strikes kill 18 (AllAfrica), 19 Israel
+  kills two Hamas operatives (JPost), 22 Azores floods (Al Jazeera),
+  28 Ladakh polls 72% turnout (The Hindu). Item 12 is hard news now.
+  Sports on the page: 1 (item 30, England WC). Total stays 34.
+- Pins: 5 moves Beirut -> New York (Bitcoin: USD price / Barron's US
+  reporting, as counted in v10); 7 moves London -> Fort Hood, Texas.
+  Both on land, no offset needed; pairwise pin distances re-checked.
+- BY CONTINENT strip recount: Asia 17, Europe 6, N. America 5, Africa 4,
+  S. America 1, Oceania 1 = 34 (derivation in the v11 notes).
+- Legibility: also-list SERIF 10 -> SANS 10 (the timeline's font) and
+  card bodies SERIF 10/13 -> SANS 10/13, ink (20,20,20) -> #111.
+  Wrap re-verified: list columns still 16/17/14 lines, only item 26 at
+  3 lines (full 3rd line, no lone "Dec)"); new card heads/bodies all
+  2 lines, so row heights — and the whole geometry — are unchanged.
+- Rejected after verification (not used): Sarov explosion (happened Thu
+  Dec 3, first reported Fri Dec 4), Tunisia migrant boat (sank Fri Dec 4),
+  Trump "running Venezuela" (said Fri Dec 4 at the Reagan Forum, NY Post
+  Dec 4), Schumer retirement (NYT Dec 6), Waltz press secretary
+  (announced Fri night Dec 4), Myanmar Mrauk-U strikes (week of Dec 1-5,
+  not pinned to Dec 5).
 
 v10 changes over v9 (see V5_SUBMISSION.md v10 notes for evidence):
 - Card 10 source line "MercoPress" -> "MercoPress / AP": AP's Dec 5
@@ -134,11 +165,14 @@ def wrap(draw, text, fnt, width):
     return lines
 
 
-def draw_wrapped(draw, x, y, text, fnt, width, fill, leading=None):
+def draw_wrapped(draw, x, y, text, fnt, width, fill, leading=None,
+                 stroke_width=0, stroke_fill=None):
     lines = wrap(draw, text, fnt, width)
     lh = leading or int(fnt.size * 1.28)
     for line in lines:
-        draw.text((x, y), line, font=fnt, fill=fill)
+        draw.text((x, y), line, font=fnt, fill=fill,
+                  stroke_width=stroke_width,
+                  stroke_fill=stroke_fill if stroke_fill is not None else fill)
         y += lh
     return y
 
@@ -487,6 +521,60 @@ def illustration(draw, box, kind):
             ell(cx - 0.02, cy - 0.03, cx + 0.02, cy + 0.03, fill=(40, 120, 130))
         line([(0.10, 0.18), (0.24, 0.10)], (40, 120, 130), width=2)
         line([(0.62, 0.16), (0.78, 0.30)], (40, 120, 130), width=2)
+    elif kind == "forthood":
+        # dawn sky, low sun, flag on a pole, watchtower + barracks —
+        # a US Army base at first light. Tasteful abstract: no firing
+        # squad, no violence depicted. All coords inside [0,1].
+        rect(0, 0, 1, 0.55, (238, 168, 104))
+        ell(0.10, 0.08, 0.26, 0.28, fill=(250, 210, 110))
+        rect(0, 0.55, 1, 1, (96, 84, 62))
+        # watchtower, left
+        line([(0.12, 0.92), (0.16, 0.50)], (52, 48, 44), width=3)
+        line([(0.24, 0.92), (0.20, 0.50)], (52, 48, 44), width=3)
+        line([(0.12, 0.72), (0.24, 0.72)], (52, 48, 44), width=2)
+        rect(0.10, 0.38, 0.26, 0.52, (70, 66, 60))
+        poly([(0.08, 0.38), (0.18, 0.28), (0.28, 0.38)], (52, 48, 44))
+        rect(0.14, 0.42, 0.22, 0.48, (250, 210, 110))
+        # barracks blocks, centre
+        rect(0.34, 0.66, 0.52, 0.92, (70, 66, 60))
+        rect(0.56, 0.72, 0.70, 0.92, (84, 78, 70))
+        for bx in (0.37, 0.43, 0.49):
+            rect(bx, 0.72, bx + 0.03, 0.78, (250, 210, 110))
+        # flag pole + US flag, right
+        line([(0.82, 0.92), (0.82, 0.12)], (52, 48, 44), width=3)
+        rect(0.82, 0.14, 0.97, 0.30, (250, 248, 242))
+        for i in range(4):
+            rect(0.82, 0.14 + i * 0.04, 0.97, 0.14 + i * 0.04 + 0.02,
+                 (178, 34, 34))
+        rect(0.82, 0.14, 0.89, 0.22, (40, 60, 120))
+        # fence posts along the bottom
+        for fx in (0.05, 0.30, 0.55, 0.75, 0.95):
+            line([(fx, 0.94), (fx, 0.86)], (52, 48, 44), width=2)
+        line([(0.02, 0.90), (0.98, 0.90)], (52, 48, 44), width=2)
+    elif kind == "chart":
+        # trading screen: dark navy, faint grid, a bold red line
+        # plunging in steps from top-left to bottom-right, arrow down.
+        # All coords inside [0,1]; the line is the 300px-legibility star.
+        rect(0, 0, 1, 1, (16, 26, 46))
+        for fy in (0.25, 0.50, 0.75):
+            line([(0.05, fy), (0.95, fy)], (52, 68, 92), width=1)
+        for fx in (0.25, 0.50, 0.75):
+            line([(fx, 0.05), (fx, 0.95)], (52, 68, 92), width=1)
+        # area under the line, darker red
+        poly([(0.08, 0.22), (0.28, 0.30), (0.44, 0.52), (0.60, 0.48),
+              (0.76, 0.70), (0.90, 0.86), (0.90, 1.0), (0.08, 1.0)],
+             (64, 28, 40))
+        # the plunging line itself, bold
+        line([(0.08, 0.22), (0.28, 0.30), (0.44, 0.52), (0.60, 0.48),
+              (0.76, 0.70), (0.90, 0.86)], (240, 70, 50), width=5)
+        # data points
+        for px_, py_ in ((0.08, 0.22), (0.28, 0.30), (0.44, 0.52),
+                         (0.60, 0.48), (0.76, 0.70), (0.90, 0.86)):
+            ell(px_ - 0.02, py_ - 0.03, px_ + 0.02, py_ + 0.03,
+                fill=(255, 255, 255))
+        # red down arrow at the end of the line
+        line([(0.90, 0.62), (0.90, 0.82)], (240, 70, 50), width=4)
+        poly([(0.84, 0.78), (0.96, 0.78), (0.90, 0.92)], (240, 70, 50))
     else:  # "court": columns + pediment, justice
         for i in range(3):
             rect(0.15 + i * 0.28, 0.35, 0.23 + i * 0.28, 0.85, (90, 100, 120))
@@ -530,24 +618,25 @@ CARDS = [
          body="Siege ends: eight hostages, seven gunmen dead; 1,000 staff evacuated.",
          src="BBC News",
          status="CONFIRMED — 8 HOSTAGES DEAD", color="green", tag="CONFIRMED"),
-    dict(num=5, size="small", kind="protest",
-         kicker="MIDDLE EAST · LEBANON · POLITICS",
-         head="Hezbollah chief vows more protests",
-         body="Naim Qassem vowed a protest campaign against the government.",
-         src="Reuters",
-         status="REPORTED — PROTESTS VOWED", color="red", tag="REPORTED"),
+    dict(num=5, size="small", kind="chart",
+         kicker="UNITED STATES · MARKETS · FINANCE",
+         head="Bitcoin falls 17% to $42,300",
+         body=("Bitcoin fell 17% to $42,300, its lowest since early 2024, "
+               "in a four-day sell-off."),
+         src="Barron's / CoinDesk",
+         status="CONFIRMED — DOWN 17%", color="green", tag="CONFIRMED"),
     dict(num=6, size="small", kind="satellite",
          kicker="UNITED STATES · SPACE",
          head="US admiral: China's space test 'brazen'",
          body="A top US admiral called China's first satellite-fired weapon test 'brazen'.",
          src="Reuters",
          status="REPORTED — SPACE WEAPON TEST", color="red", tag="REPORTED"),
-    dict(num=7, size="small", kind="football",
-         kicker="EUROPE · ENGLAND · SPORT",
-         head="England seal Women's World Cup berth",
-         body="England beat Ukraine 3–0 at Wembley to seal a World Cup place.",
-         src="Reuters",
-         status="CONFIRMED — 3–0 AT WEMBLEY", color="green", tag="CONFIRMED"),
+    dict(num=7, size="small", kind="forthood",
+         kicker="UNITED STATES · TEXAS · JUSTICE",
+         head="Fort Hood shooter executed, first since 1961",
+         body="The Army executed Nidal Hasan by firing squad at Fort Hood.",
+         src="CNN / Reuters",
+         status="CONFIRMED — FIRST SINCE 1961", color="green", tag="CONFIRMED"),
     dict(num=8, size="small", kind="london",
          kicker="EUROPE · UNITED KINGDOM · SECURITY",
          head="MI6 chief warns of AI risks and Russian activity",
@@ -589,32 +678,35 @@ TIMELINE = [
 ]
 
 # (number, one-line story, verified outlet) — 23 more, renumbered 12-34.
-# Every item is rendered as ONE string "text (Source, 5 Dec)". Sources
-# verified by web search on 6 Dec 2026; see V5_SUBMISSION.md v8 notes.
+# v11: 12/19/22 (routine league results) and 17/28 (remaining sports)
+# replaced by verified Dec-5 hard news; 30/31 are the two cards demoted
+# from v10 (England WC, Hezbollah). Sports on the page: 1 (item 30).
+# Item 12 is hard news now. Every item is rendered as ONE string
+# "text (Source, 5 Dec)". New-item evidence in V5_SUBMISSION.md v11.
 ALSO = [
-    (12, "Hull ends Bournemouth's 12-match run", "Xinhua"),
+    (12, "Zaporizhzhia plant back on grid after truce", "Kyiv Post"),
     (13, "Saudi vows military response to Houthis", "Al Jazeera"),
     (14, "Tanker hit off Fujairah; Iran claims five hit", "Al Jazeera"),
     (15, "Houthi missile hits a Saudi port pier", "Al Jazeera"),
     (16, "Gaza displacement camps flood in storms", "Al Jazeera"),
-    (17, "Ghana, S. Africa near Women's World Cup", "Reuters"),
+    (17, "Sudan drone strikes kill 18 in Blue Nile", "AllAfrica"),
     (18, "Waltz vows to fight for Trump at Reagan Forum", "AP"),
-    (19, "Chelsea thrash Liverpool 3–0 at Stamford Bridge", "Xinhua"),
+    (19, "Israel kills two Hamas operatives in Gaza", "JPost"),
     (20, "FBI warns Artex can automate cyberattacks", "FBI"),
     (21, "Gunmen kill at least 30 in central Nigeria", "Reuters"),
-    (22, "Schick's late hat-trick sends Leverkusen second", "Dawn"),
+    (22, "Azores floods hurt five, displace dozens", "Al Jazeera"),
     (23, "South Sudan voter sign-up closes at 2.86 million", "QNC News"),
     (24, "South Korea, Mercosur to resume FTA talks", "Yonhap"),
     (25, "Delhi air stays 'very poor', AQI 315", "The Hindu"),
     (26, "Coalition downs Houthi missile, drone aimed at Riyadh", "New Indian Express"),
     (27, "Iran ready to restart US diplomacy", "JPost"),
-    (28, "Haaser's first World Cup win, Beaver Creek", "Reuters"),
+    (28, "Ladakh council polls see 72% turnout", "The Hindu"),
     (29, "India confident of meeting 4.3% deficit target", "Reuters"),
-    (30, "Fort Hood shooter executed, first since 1961", "CNN"),
-    (31, "Bitcoin falls 17% to $42,300, 2-year low", "Barron's"),
+    (30, "England beat Ukraine 3-0 to seal World Cup berth", "Reuters"),
+    (31, "Hezbollah chief vows more protests", "Reuters"),
     (32, "France, UK denounce Kremlin fake call", "CNA"),
     (33, "Nauru requires HIV tests for travellers via Fiji", "AFP"),
-    (34, "Pakistan PM offers to host US–Iran talks", "PTI"),
+    (34, "Pakistan PM offers to host US-Iran talks", "PTI"),
 ]
 
 # World map: real coastlines, Natural Earth 110m land (public domain),
@@ -748,26 +840,20 @@ CONTINENTS = [
 # centre inverse-projects to (72.5, 26.5) — in Pakistan, per the
 # brief's direction; pin 8's to ~(59.5, 12) — Arabian Sea, the
 # cluster forces a long leader, but it is adjacent sea, not land.
-# v10: the taller map (~0.94px/deg) spreads the Gulf cluster enough
-# that pin 8 can sit on the peninsula's SE coast (offset (5,7),
-# inverse (56.3, 18.7), Oman coast) with a short 8.6px leader from
-# Doha, once pin 2 moves 3px north (offset (-2,-4), inverse
-# (54.4, 29.7), still within 5 deg). Pin 4's drawn centre
-# inverse-projects to (70.5, 27.1) — in Pakistan (Sindh).
-# Pin 5 (Beirut) needs no offset: its true spot is on land and
-# 14.5px from Kyiv. Pin 10's offset nudges it 4px north into
-# Uruguay, inverse (-55, -30), within 5 deg. Pin 11 sits in the
-# South China Sea (approx.), inverse (108, 5.5), 2.5 deg south.
-# Leaders are drawn in a separate first pass so no leader is ever
-# drawn over a pin circle (thin, width 1).
+# v11: pins 5 and 7 move with the promoted cards — 5 Beirut -> New York
+# (Bitcoin: USD price / Barron's US reporting, as counted in v10; the
+# New York pin sits on the financial centre's coast), 7 London -> Fort
+# Hood, Texas. Both true spots are on land with no offset needed; the
+# Gulf cluster (2/4/8) is untouched. Leaders are drawn in a separate
+# first pass so no leader is ever drawn over a pin circle (thin, width 1).
 PINS = [
     (1, 119, 26, (0, 0), False),     # Fujian, China
     (2, 56, 26, (-2, -4), True),     # Strait of Hormuz (drawn on the Gulf's north shore)
     (3, 30, 50, (0, 0), False),      # Kyiv
     (4, 62, 29, (8, 2), True),       # Reko Diq, Balochistan, Pakistan
-    (5, 35.5, 33.9, (0, 0), False),  # Beirut, Lebanon
+    (5, -74.0, 40.7, (0, 0), False),  # New York (Bitcoin / US markets)
     (6, -118.7, 34.3, (0, 0), False),  # Simi Valley, California (Reagan Forum)
-    (7, -0.28, 51.56, (0, 0), False),  # Wembley, London
+    (7, -97.8, 31.1, (0, 0), False),  # Fort Hood, Texas
     (8, 51.5, 25.3, (5, 7), True),   # Doha, Qatar (drawn on the peninsula's SE coast, leader from Doha)
     (9, -16.6, 13.45, (0, 0), False),  # Banjul, Gambia
     (10, -56.2, -34.9, (0, -4), True),  # Montevideo, Uruguay (Mercosur)
@@ -824,7 +910,15 @@ def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body,
     y += f_kick.size + 3
     y = draw_wrapped(d, tx, y, card["head"], f_head, tw, ink, leading=head_lead)
     y += 4
-    y = draw_wrapped(d, tx, y, card["body"], f_body, tw, ink, leading=body_lead)
+    # v11: body in the timeline's compact sans with ink deepened to #111,
+    # so it stays readable at 300px. NO stroke: PIL's stroke_width 1 at
+    # 10px renders as an unreadable black blob (verified with a test
+    # render); bold bodies were also rejected — SERIF_B 10 pushes cards
+    # 5/9/11 to 3 lines and SERIF_B 13 pushes card 3 to 4 lines.
+    # Sans keeps every body's line count identical to v10, so the card
+    # heights — and the whole geometry — are unchanged.
+    y = draw_wrapped(d, tx, y, card["body"], f_body, tw, (17, 17, 17),
+                     leading=body_lead)
     y += 4
     # source line + confidence tag, pinned to the card bottom
     src_y = cy + card_h - 16
@@ -905,7 +999,7 @@ def build():
     big_x = (M, M + big_w + 16, M + 2 * (big_w + 16))
     f_bkick = font(SANS_B, 11)
     f_bhead = font(SERIF_B, 20)
-    f_bbody = font(SERIF, 13)
+    f_bbody = font(SANS, 13)  # v11: sans body, thicker stems at 300px
     f_bsrc = font(SANS, 10)
     f_btag = font(SANS_B, 11)
     f_bstatus = font(SANS_B, 12)
@@ -933,7 +1027,7 @@ def build():
     small_x = (M, M + small_w + 12, M + 2 * (small_w + 12), M + 3 * (small_w + 12))
     f_skick = font(SANS_B, 9)
     f_shead = font(SERIF_B, 14)
-    f_sbody = font(SERIF, 10)
+    f_sbody = font(SANS, 10)  # v11: sans body, thicker stems at 300px
     f_ssrc = font(SANS, 9)
     f_stag = font(SANS_B, 9)
     f_sstatus = font(SANS_B, 10)
@@ -1046,13 +1140,19 @@ def build():
         d.text((qx - nw / 2, qy - fp.size // 2 - 1), ns, font=fp, fill=paper)
     map_end = bot_y + map_h
     # Also-list: 23 stories in 3 columns, 10px type, 12px leading.
+    # v11: the timeline's compact sans (was thin serif) + #111 ink, so the
+    # list stays crisp at 300px. NO stroke: PIL's stroke_width 1 at 10px
+    # renders as an unreadable black blob (verified with a test render).
+    # Wrap re-verified at 177px / SANS 10: columns still 16/17/14 lines,
+    # only item 26 at 3 lines (its 3rd line is a full "Express, 5 Dec)",
+    # not an orphan).
     # Hanging indent after the bold red number. Each item is ONE string
     # "text (Source, 5 Dec)", wrapped once and drawn once — no bracket
     # is ever redrawn (that was the v7 ghost-bracket bug). Columns are
     # sequential chunks (v9): col 1 = items 12-19, col 2 = 20-27,
     # col 3 = 28-34, so the numbers read in order down each column.
     f_anum = font(SANS_B, 9)
-    f_aitem = font(SERIF, 10)
+    f_aitem = font(SANS, 10)
     also_col_w = 193
     also_tw = 177
     also_lead = 12
@@ -1072,7 +1172,8 @@ def build():
             tx = x + nw + 2
             d.text((x, y), num, font=f_anum, fill=red)
             for k, line in enumerate(also_lines[j]):
-                d.text((tx, y + k * also_lead), line, font=f_aitem, fill=ink)
+                d.text((tx, y + k * also_lead), line, font=f_aitem,
+                       fill=(17, 17, 17))
             y += len(also_lines[j]) * also_lead
     items_end = bot_y + max(col_lines_n) * also_lead
     diag.append(("bottom", bot_y, max(map_end, items_end)))
@@ -1081,17 +1182,17 @@ def build():
     # --- BY CONTINENT strip: one compact line under the bottom section,
     # --- above DATE CHECK. 6-continent count (Middle East folded into
     # --- Asia, so the title matches the masthead's "6 CONTINENTS"):
-    # --- Asia 15 (cards 1,2,4,5,11 + list 13,14,15,16,24,25,26,27,29,34),
-    # --- Europe 7 (cards 3,7,8 + list 12,19,22,32), N. America 6 (card 6
-    # --- + list 18,20,28,30,31), Africa 4 (card 9 + list 17,21,23),
-    # --- S. America 1 (card 10), Oceania 1 (list 33 Nauru) = 34.
-    # --- Two judgement calls, both recorded: list 24 (Korea–Mercosur
-    # --- talks) counts as Asia by first-named party / Yonhap dateline;
-    # --- list 31 (Bitcoin, placeless global market) counts as N. America
-    # --- by USD price / Barron's US reporting.
+    # --- v11: Asia 17 (cards 1,2,4,11 + list 13,14,15,16,19,24,25,26,27,
+    # --- 28,29,31,34), Europe 6 (cards 3,8 + list 12,22,30,32),
+    # --- N. America 5 (cards 5,6,7 + list 18,20), Africa 4 (card 9 +
+    # --- list 17,21,23), S. America 1 (card 10), Oceania 1 (list 33) = 34.
+    # --- Judgement calls, all recorded: list 24 (Korea–Mercosur talks)
+    # --- counts as Asia by first-named party / Yonhap dateline; card 5
+    # --- (Bitcoin, placeless global market) counts as N. America by USD
+    # --- price / Barron's US reporting (pin: New York).
     strip_y = max(map_end, items_end) + 8
     d.text((M, strip_y), "BY CONTINENT — ", font=font(SANS_B, 11), fill=red)
-    strip_txt = ("ASIA 15 · EUROPE 7 · N. AMERICA 6 · AFRICA 4 · "
+    strip_txt = ("ASIA 17 · EUROPE 6 · N. AMERICA 5 · AFRICA 4 · "
                  "S. AMERICA 1 · OCEANIA 1 · TOTAL 34")
     sx = M + d.textlength("BY CONTINENT — ", font=font(SANS_B, 11))
     d.text((sx, strip_y), strip_txt, font=font(SANS, 11), fill=ink)
