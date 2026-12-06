@@ -343,9 +343,11 @@ def illustration(draw, box, kind):
                        (0.66, 0.14), (0.82, 0.06), (0.90, 0.20), (0.12, 0.30),
                        (0.60, 0.26), (0.94, 0.36)):
             ell(sx - 0.008, sy - 0.012, sx + 0.008, sy + 0.012, fill=(255, 255, 255))
-        # Earth curve
-        draw.pieslice([px(-0.3, 0.72), px(1.3, 1.6)], 180, 360, fill=(52, 110, 160))
-        draw.arc([px(-0.3, 0.72), px(1.3, 1.6)], 180, 360, fill=(120, 190, 220), width=3)
+        # Earth curve — bounding box kept inside this card's illustration
+        # box: the earlier (-0.3, 0.72)-(1.3, 1.6) box spilled the blue
+        # curve into the neighbouring cards and over their status bars.
+        draw.pieslice([px(0, 0.72), px(1, 1.30)], 180, 360, fill=(52, 110, 160))
+        draw.arc([px(0, 0.72), px(1, 1.30)], 180, 360, fill=(120, 190, 220), width=3)
         # satellite body + panels
         rect(0.42, 0.38, 0.58, 0.54, (200, 205, 210))
         rect(0.16, 0.42, 0.42, 0.50, (60, 110, 190))
@@ -492,7 +494,7 @@ CARDS = [
          status="REPORTED — POSTHUMOUS PARDON", color="red", tag="REPORTED"),
     dict(num=11, size="small", kind="heli",
          kicker="ASIA · JAPAN · MILITARY",
-         head="Japan scrambles jets near Senkaku",
+         head="Japan scrambles fighters near Senkaku",
          body="Japan scrambled fighters after a Russian helicopter neared Senkaku.",
          src="Japan Times",
          status="REPORTED — FIRST IN 10+ YEARS", color="red", tag="REPORTED"),
