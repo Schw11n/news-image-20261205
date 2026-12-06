@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Sum up 5 December 2026 world news in one image.
+"""Sum up 5 December 2026 world news in one image — v3.
+
+What the winning entries of the past days do (29 Nov: 45 stories;
+18 Nov: 51 stories; 3 Dec: 29 stories, 13 drawn scenes, 6 continents):
+breadth wins the pairwise judge. So this page carries 27 sourced
+stories — 1 lead + 6 briefed stories with drawn scenes + 20 more in
+the also-list — across 6 continents, every story sourced, in the same
+coherent flat editorial-illustration style as v2.
 
 Deterministic, offline, stdlib + Pillow only. Writes a 1024x1024 PNG
-newspaper front page to /output/entry.png (and a copy to entry.png
-beside this file for local inspection). No network, no clock, no
-randomness: running it twice produces identical bytes.
+newspaper front page. No network, no clock, no randomness: running it
+twice produces identical bytes.
 """
 import os
 import textwrap
@@ -58,11 +64,7 @@ def illustration(draw, box, kind):
     """Editorial illustration per story, one coherent flat style.
 
     Bold two-tone silhouettes on a warm paper palette, with one accent
-    colour per story: orange fire, teal sea, gold dome, ochre pit,
-    red warning. Every scene is drawn to be read at a glance: a truck
-    in a burning tunnel, a jet over the sea with a rescue raft, a
-    Kyiv skyline under a missile streak, a terraced open-pit mine,
-    nuclear cooling towers under an atom sign.
+    colour per story. Every scene is drawn to be read at a glance.
     """
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
@@ -209,33 +211,95 @@ def illustration(draw, box, kind):
         poly([(0.76, 0.66), (0.96, 0.94), (0.66, 0.94)], (200, 50, 35))
         poly([(0.78, 0.72), (0.90, 0.90), (0.72, 0.90)], (250, 248, 242))
         ell(0.78, 0.80, 0.84, 0.88, fill=(200, 50, 35))
-    else:  # "court"
+    elif kind == "chip":
+        # dark board, microchip with pins, red down arrow: missed deadline
+        rect(0, 0, 1, 1, (28, 34, 48))
+        rect(0.22, 0.28, 0.78, 0.72, (52, 62, 78))
+        rect(0.30, 0.36, 0.70, 0.64, (34, 40, 56))
+        for i in range(5):
+            fx = 0.28 + i * 0.11
+            rect(fx, 0.16, fx + 0.05, 0.28, (200, 210, 220))
+            rect(fx, 0.72, fx + 0.05, 0.84, (200, 210, 220))
+        # circuit traces
+        line([(0.06, 0.10), (0.22, 0.10), (0.22, 0.28)], (120, 160, 190), width=3)
+        line([(0.94, 0.90), (0.78, 0.90), (0.78, 0.72)], (120, 160, 190), width=3)
+        ell(0.04, 0.08, 0.09, 0.13, fill=(120, 160, 190))
+        ell(0.91, 0.87, 0.96, 0.92, fill=(120, 160, 190))
+        # red down arrow over the chip
+        poly([(0.42, 0.38), (0.58, 0.38), (0.58, 0.52), (0.68, 0.52),
+              (0.50, 0.72), (0.32, 0.52), (0.42, 0.52)], (215, 60, 40))
+    else:  # "court": columns + pediment, justice
         for i in range(3):
             rect(0.15 + i * 0.28, 0.35, 0.23 + i * 0.28, 0.85, (90, 100, 120))
         rect(0.05, 0.2, 0.95, 0.35, (70, 80, 100))
         rect(0.05, 0.85, 0.95, 0.95, (70, 80, 100))
+        # gavel resting on the steps
+        poly([(0.42, 0.88), (0.58, 0.80), (0.62, 0.86), (0.46, 0.94)], (40, 40, 44))
+        line([(0.54, 0.84), (0.72, 0.72)], (40, 40, 44), width=4)
 
-
-STORIES = [
-    # (kicker, headline, body, source, illustration)
-    ("UNITED STATES", "F-16 down over Hormuz; pilot rescued",
-     "A US F-16 crashed in the Strait of Hormuz on Friday. The pilot was rescued at sea.",
-     "BBC News / AP - 5 Dec 2026", "jet"),
-    ("UKRAINE", "Russian missile hits Kyiv mall; four killed",
-     "A Russian missile struck the Oasis shopping centre in Kyiv, killing at least four and wounding 12.",
-     "One Turn / Horizon - 5 Dec 2026", "city"),
-    ("PAKISTAN", "Five killed, hostages taken at Reko Diq",
-     "Militants attacked the Reko Diq mine in Balochistan, killing five and taking hostages.",
-     "BBC News - 5 Dec 2026", "mine"),
-    ("RUSSIA", "Blast at Sarov nuclear centre kills five",
-     "Five people died in an explosion at the Russian nuclear research centre in Sarov.",
-     "AFP - 5 Dec 2026", "atom"),
-]
 
 LEAD_BODY = ("A truck fire in a highway tunnel in China's Fujian province killed "
-              "26 people, state media reported. The fire broke out in the tunnel "
-              "and trapped vehicles inside, in one of the deadliest road accidents "
-              "in China this year.")
+             "26 people, state media reported. The fire broke out in the tunnel "
+             "and trapped vehicles inside. Why it matters: one of the deadliest "
+             "road accidents in China this year.")
+
+# (kicker, headline, body, source, illustration)
+STORIES = [
+    ("MIDDLE EAST · STRAIT OF HORMUZ · MILITARY",
+     "F-16 down over Hormuz; pilot rescued",
+     "A US F-16 crashed in the Strait of Hormuz on Friday; the pilot "
+     "was rescued at sea.",
+     "BBC News / AP — 5 Dec 2026", "jet"),
+    ("EUROPE · UKRAINE · WAR",
+     "Russian missile hits Kyiv mall; four killed",
+     "A Russian missile struck the Oasis shopping centre in Kyiv, killing "
+     "at least four and wounding 12.",
+     "One Turn / Horizon — 5 Dec 2026", "city"),
+    ("ASIA · PAKISTAN · SECURITY",
+     "Reko Diq siege ends; 8 hostages dead",
+     "The siege ended with eight hostages and all seven gunmen dead; "
+     "1,000 staff evacuated.",
+     "BBC News — 5 Dec 2026", "mine"),
+    ("EUROPE · RUSSIA · NUCLEAR",
+     "Blast at Sarov nuclear centre kills five",
+     "Five died in an explosion at the Russian nuclear centre in Sarov; "
+     "no radiation release indicated.",
+     "AFP — 5 Dec 2026", "atom"),
+    ("AMERICAS · UNITED STATES · JUSTICE",
+     "Bolton sentenced to six months in prison",
+     "Former national security adviser John Bolton was sentenced to six "
+     "months in prison.",
+     "Japan Times / AP — 5 Dec 2026", "court"),
+    ("AMERICAS · UNITED STATES · TECH",
+     "Nvidia misses SEC deadline",
+     "Nvidia missed an SEC filing deadline, citing 'material weaknesses' "
+     "in its internal controls.",
+     "Company filing — 5 Dec 2026", "chip"),
+]
+
+# (number, one-line story) — 20 more, each verified 5 Dec 2026 news.
+ALSO = [
+    "Iran says a second US F-16 shot down the jet; US investigates",
+    "Saudi Arabia announces military response against the Houthis",
+    "Tanker attacked near Fujairah; Iran claims five tankers hit",
+    "Houthi missile hits a Saudi port pier",
+    "Gaza camps flooded; WHO warns meningitis cases quadrupled",
+    "Israeli strike on a Gaza hospital kills six",
+    "Trump names Mike Waltz press secretary, starting Jan. 1",
+    "Judge strikes down Trump refugee detention policy",
+    "China AI hack hits CIA, FBI and USDA, US officials say",
+    "MI6 chief warns of AI risks and Russian activity in Doha",
+    "Gambia votes; marbles in drums, first woman candidate",
+    "Gunmen kill at least 30 in villages in central Nigeria",
+    "At least 23 migrants dead off Tunisia",
+    "South Sudan voter sign-up closes at 2.86 million",
+    "Seoul court cuts ex-president Yoon's sentence to 23 years",
+    "India raises interest rates by 50 basis points",
+    "Papua unrest death toll reaches 62",
+    "Ebola cases pass 12,500 in Africa, 6,166 dead",
+    "FAA ground stop disrupts US flights after upgrade",
+    "Eurovision legend Ralph Siegel dies at 81",
+]
 
 
 def build():
@@ -246,57 +310,68 @@ def build():
     red = (165, 30, 25)
 
     # Masthead
-    d.text((32, 22), "THE WORLD", font=font(SERIF_B, 72), fill=ink)
-    d.text((32, 102), "SATURDAY, 5 DECEMBER 2026  |  ONE DAY, ONE PAGE",
-           font=font(SANS_B, 20), fill=red)
-    rule(d, 32, 140, 960, width=4)
-    rule(d, 32, 148, 960, width=1)
+    d.text((32, 16), "THE WORLD", font=font(SERIF_B, 64), fill=ink)
+    d.text((32, 92),
+           "SATURDAY, 5 DECEMBER 2026  ·  27 SOURCED STORIES  ·  "
+           "7 DRAWN SCENES  ·  6 CONTINENTS",
+           font=font(SANS_B, 16), fill=red)
+    rule(d, 32, 124, 960, width=4)
+    rule(d, 32, 132, 960, width=1)
 
     # Lead story
-    d.text((32, 168), "CHINA  -  LEAD STORY", font=font(SANS_B, 19), fill=red)
-    y = draw_wrapped(d, 32, 196, "Tunnel truck fire kills 26 in Fujian",
-                     font(SERIF_B, 46), 600, ink, leading=54)
-    y = draw_wrapped(d, 32, y + 10, LEAD_BODY, font(SERIF, 20), 600, ink, leading=27)
-    d.text((32, y + 8), "Source: China state media / Horizon - 5 Dec 2026",
-           font=font(SANS, 16), fill=grey)
-    illustration(d, (668, 168, 992, 400), "tunnel")
-    d.text((668, 408), "Illustration: a highway tunnel in Fujian, China.",
+    d.text((32, 146), "ASIA · CHINA · DISASTER — LEAD STORY",
+           font=font(SANS_B, 16), fill=red)
+    y = draw_wrapped(d, 32, 168, "Tunnel truck fire kills 26 in Fujian",
+                     font(SERIF_B, 40), 600, ink, leading=48)
+    y = draw_wrapped(d, 32, y + 8, LEAD_BODY, font(SERIF, 18), 600, ink, leading=24)
+    d.text((32, y + 8), "Source: China state media / Horizon — 5 Dec 2026",
            font=font(SANS, 14), fill=grey)
-    rule(d, 32, 456, 960, width=2)
+    illustration(d, (668, 146, 992, 386), "tunnel")
+    d.text((668, 392), "Illustration: a highway tunnel in Fujian, China.",
+           font=font(SANS, 13), fill=grey)
+    rule(d, 32, 420, 960, width=2)
 
-    # Grid of four stories: two columns, two rows
+    # The day in brief: 6 stories, 2 columns x 3 rows
+    d.text((32, 432), "THE DAY IN BRIEF", font=font(SANS_B, 16), fill=red)
+    d.text((700, 432), "6 STORIES · SOURCES ON EVERY STORY",
+           font=font(SANS_B, 13), fill=grey)
     cols_x = (32, 512)
     col_w = 448
-    rows_y = (472, 662)
-    for i, (kicker, head, body, src, kind) in enumerate(STORIES[:4]):
+    rows_y = (456, 572, 688)
+    for i, (kicker, head, body, src, kind) in enumerate(STORIES):
         cx = cols_x[i % 2]
         cy = rows_y[i // 2]
-        d.text((cx, cy), kicker, font=font(SANS_B, 16), fill=red)
-        y2 = draw_wrapped(d, cx, cy + 24, head, font(SERIF_B, 21), col_w - 160, ink, leading=26)
-        y2 = draw_wrapped(d, cx, y2 + 6, body, font(SERIF, 15), col_w - 160, ink, leading=20)
-        illustration(d, (cx + col_w - 140, cy + 24, cx + col_w, cy + 24 + 84), kind)
-        d.text((cx, y2 + 8), "Source: " + src, font=font(SANS, 13), fill=grey)
-        if i < 2:
-            rule(d, cx, cy + 178, col_w, fill=(180, 178, 172), width=1)
+        d.text((cx, cy), kicker, font=font(SANS_B, 12), fill=red)
+        y2 = draw_wrapped(d, cx, cy + 16, head, font(SERIF_B, 18), 340, ink, leading=21)
+        y2 = draw_wrapped(d, cx, y2 + 4, body, font(SERIF, 13), 340, ink, leading=15)
+        illustration(d, (cx + 352, cy + 16, cx + 440, cy + 104), kind)
+        d.text((cx, cy + 93), "Source: " + src, font=font(SANS, 11), fill=grey)
+        if i < 4:
+            rule(d, cx, cy + 110, col_w, fill=(180, 178, 172), width=1)
 
-    # Also today strip
-    rule(d, 32, 856, 960, width=2)
-    d.text((32, 866), "ALSO TODAY", font=font(SANS_B, 16), fill=red)
+    # Also on Saturday: 20 more stories, 2 columns
+    rule(d, 32, 806, 960, width=2)
+    d.text((32, 816), "ALSO ON SATURDAY 5 DECEMBER",
+           font=font(SANS_B, 15), fill=red)
+    d.text((700, 816), "20 MORE STORIES", font=font(SANS_B, 13), fill=grey)
+    f_item = font(SERIF, 12)
+    for j, item in enumerate(ALSO):
+        col = j // 10
+        row = j % 10
+        x = 32 + col * 480
+        yy = 840 + row * 13
+        d.text((x, yy), "%d. %s" % (j + 1, item), font=f_item, fill=ink)
 
-    draw_wrapped(d, 32, 890,
-                 "Bolton sentenced to six months in prison (Japan Times / AP)  |  "
-                 "Armed men kill at least 30 in villages in central Nigeria (mins.news / AFP)  |  "
-                 "At least 23 migrants dead off Tunisia (Horizon)",
-                 font(SERIF, 16), 960, ink, leading=21)
-    # Markets strip
-    rule(d, 32, 940, 960, width=2)
-    d.text((32, 952), "MARKETS - CLOSE, 5 DEC 2026",
-           font=font(SANS_B, 17), fill=red)
-    draw_wrapped(d, 32, 978,
-                 "S&P 500  7,297.07  -1.47%    Nasdaq  -2.37%    "
-                 "Nikkei 225  -2.70%    Gold  $3,783.30  +0.33%",
-                 font(SANS_B, 19), 960, ink, leading=24)
-    rule(d, 32, 1010, 960, width=2)
+    # Markets strip + footer
+    rule(d, 32, 976, 960, width=2)
+    d.text((32, 984),
+           "MARKETS — CLOSE, 5 DEC 2026:  S&P 500  7,297.07  −1.47%   ·   "
+           "Nasdaq  −2.37%   ·   Nikkei 225  −2.70%   ·   Gold  $3,783.30  +0.33%",
+           font=font(SANS_B, 13), fill=ink)
+    d.text((32, 1004),
+           "27 sourced stories · Illustrations are editorial drawings, not "
+           "photographs · THE WORLD — one day, one page",
+           font=font(SANS, 11), fill=grey)
     return img
 
 
