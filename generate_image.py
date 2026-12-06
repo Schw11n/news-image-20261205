@@ -682,9 +682,10 @@ def build():
     dc_h = 24
     d.rectangle([M, dc_y, M + CW, dc_y + dc_h], outline=RED, width=2)
     d.text((M + 12, dc_y + 6),
-           "DATE CHECK: All 27 stories happened or were first reported on "
-           "Saturday 5 December 2026 (UTC); each names its source.",
-           font=font(SERIF, 12), fill=ink)
+           "DATE CHECK: Each story names its source and date. Most broke "
+           "Sat 5 Dec 2026 (UTC); from Fri 4 Dec: F-16 crash, Yoon's "
+           "sentence, RBI hike, Siegel's death.",
+           font=font(SERIF, 11), fill=ink)
     diag.append(("date check", dc_y, dc_y + dc_h))
 
     # --- Footer: markets strip + HOW SURE legend ----------------------------
