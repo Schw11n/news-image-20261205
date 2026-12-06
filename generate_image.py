@@ -38,6 +38,7 @@ Deterministic, offline, stdlib + Pillow only. Writes a 1024x1024 PNG.
 No network, no clock, no randomness: running it twice produces
 identical bytes.
 """
+import math
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -488,7 +489,7 @@ PINS = [
     (2, 56, 26, (0, 0), False),      # Strait of Hormuz
     (3, 30, 50, (0, 0), False),      # Kyiv
     (4, 62, 29, (16, 14), True),     # Reko Diq (offset: sits on Hormuz pin)
-    (5, 43, 54, (7, 0), False),      # Sarov
+    (5, 43, 54, (11, -4), True),     # Sarov (offset: sits on Kyiv pin)
     (6, -77, 39, (0, 0), False),     # Washington DC (Bolton)
     (7, -122, 37, (0, 0), False),    # California (Nvidia)
 ]
@@ -688,20 +689,51 @@ def build():
     d.text((also_x, bot_head_y), "ALSO ON SATURDAY 5 DECEMBER",
            font=font(SANS_B, 14), fill=red)
     bot_y = bot_head_y + 20
-    # Real-coastline world map, equirectangular, warm paper tone, pins 1-7.
+    # Real-coastline world map, Robinson projection (like the winners':
+    # high latitudes compressed, so Greenland is a separate small island
+    # and the Arctic band no longer merges into one flat strip), pale-blue
+    # ocean, land in warm tan, pins 1-7 placed by real lat/long.
     map_x, map_w, map_h = M, 400, 175
+    OCEAN = (206, 224, 235)
     d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h],
-                fill=paper, outline=ink, width=1)
+                fill=OCEAN, outline=ink, width=1)
 
-    # uniform scale: 1 deg longitude == 1 deg latitude in pixels
-    scale = map_w / 360.0
-    map_lat_top, map_lat_bot = 84.0, -60.0
-    lat_h = (map_lat_top - map_lat_bot) * scale
-    lat_y0 = bot_y + (map_h - lat_h) / 2.0
+    # Robinson projection (Snyder 1987): X and Y tabulated every 5 deg of
+    # latitude; x = 0.8487 * R * lon(rad) * X, y = 1.3523 * R * Y.
+    ROB_X = [1.0000, 0.9986, 0.9954, 0.9900, 0.9822, 0.9730, 0.9600,
+             0.9427, 0.9216, 0.8962, 0.8679, 0.8350, 0.7986, 0.7597,
+             0.7186, 0.6732, 0.6213, 0.5722, 0.5322]
+    ROB_Y = [0.0000, 0.0620, 0.1240, 0.1860, 0.2480, 0.3100, 0.3720,
+             0.4340, 0.4958, 0.5571, 0.6176, 0.6769, 0.7346, 0.7903,
+             0.8435, 0.8936, 0.9394, 0.9761, 1.0000]
+
+    def _interp(table, alat):
+        i = min(int(alat // 5), 17)
+        f = (alat - 5 * i) / 5.0
+        return table[i] * (1 - f) + table[i + 1] * f
+
+    def rob(lon, lat):
+        alat = abs(lat)
+        x = 0.8487 * math.radians(lon) * _interp(ROB_X, alat)
+        y = 1.3523 * _interp(ROB_Y, alat) * (1 if lat >= 0 else -1)
+        return (x, y)
+
+    # Fit the projected coastlines inside the panel with ~14px margins on
+    # every side: scale from the actual data extent, centre on the panel.
+    _pts = [rob(lon, lat) for poly in CONTINENTS for lon, lat in poly]
+    _xs = [p[0] for p in _pts]
+    _ys = [p[1] for p in _pts]
+    _margin = 14
+    _scale = min((map_w - 2 * _margin) / (max(_xs) - min(_xs)),
+                 (map_h - 2 * _margin) / (max(_ys) - min(_ys)))
+    _cx = (min(_xs) + max(_xs)) / 2
+    _cy = (min(_ys) + max(_ys)) / 2
+    _px0 = map_x + map_w / 2
+    _py0 = bot_y + map_h / 2
 
     def proj(lon, lat):
-        return (map_x + (lon + 180) * scale,
-                lat_y0 + (map_lat_top - lat) * scale)
+        x, y = rob(lon, lat)
+        return (_px0 + (x - _cx) * _scale, _py0 - (y - _cy) * _scale)
 
     for poly in CONTINENTS:
         d.polygon([proj(lon, lat) for lon, lat in poly],
