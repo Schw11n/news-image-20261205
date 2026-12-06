@@ -10,6 +10,20 @@ position, same DATE CHECK, same footer. A half-step stroke (stroke_width
 unreadable black blob at 10px (verified with a test render); bold bodies
 were also rejected (SERIF_B 10 pushes cards 5/9/11 to 3 lines).
 
+v11.1 (see V5_SUBMISSION.md v11.1 notes for evidence): fixes the two
+rule-compliance gaps v11 shipped with, nothing else. 17: the AllAfrica
+"18 killed in Blue Nile" piece is dated Dec 3, not Dec 5 — swapped for
+the Somalia parliament scuffle over the election law (FTL Somalia,
+published 2026-12-05T10:31Z; joint sitting descended into chaos on
+Saturday Dec 5). 22: same event and text, re-cited from Al Jazeera
+(Dec 6 write-up) to Lusa (wires timestamped 05/12/2026 11:29 and
+11:38). Rejected in the v11.1 round (all fail the strict Dec-5 rule):
+the Dec-3 Blue Nile 18-killed piece, the Dec-4 Darfur24 7-killed piece,
+the May 2026 Omdurman 5-killed strike (same road/toll, stale
+republication — not a Dec-5 event), the Dec-4 Madagascar warrant
+(first reported Dec 4, republished Dec 5), the Dec-3 Rubkona raid.
+Strip, pins, cards, geometry unchanged.
+
 v11 changes over v10 (see V5_SUBMISSION.md v11 notes for evidence):
 - Cards: 5 Hezbollah -> Bitcoin (chart illustration, Barron's / CoinDesk,
   CONFIRMED); 7 England WC -> Fort Hood execution (forthood illustration,
@@ -17,9 +31,11 @@ v11 changes over v10 (see V5_SUBMISSION.md v11 notes for evidence):
   (England WC as item 30, Hezbollah as item 31).
 - List: 12 Hull, 19 Chelsea, 22 Schick, 17 Ghana/S. Africa, 28 Haaser
   replaced by verified Dec-5 hard news: 12 Zaporizhzhia plant back on
-  grid (Kyiv Post), 17 Sudan drone strikes kill 18 (AllAfrica), 19 Israel
-  kills two Hamas operatives (JPost), 22 Azores floods (Al Jazeera),
-  28 Ladakh polls 72% turnout (The Hindu). Item 12 is hard news now.
+  grid (Kyiv Post), 17 Somalia MPs scuffle over election law (FTL
+  Somalia; v11.1 — the AllAfrica Sudan piece was Dec 3), 19 Israel
+  kills two Hamas operatives (JPost), 22 Azores floods (Lusa; v11.1 —
+  was Al Jazeera, Dec 6 write-up), 28 Ladakh polls 72% turnout (The
+  Hindu). Item 12 is hard news now.
   Sports on the page: 1 (item 30, England WC). Total stays 34.
 - Pins: 5 moves Beirut -> New York (Bitcoin: USD price / Barron's US
   reporting, as counted in v10); 7 moves London -> Fort Hood, Texas.
@@ -681,6 +697,8 @@ TIMELINE = [
 # v11: 12/19/22 (routine league results) and 17/28 (remaining sports)
 # replaced by verified Dec-5 hard news; 30/31 are the two cards demoted
 # from v10 (England WC, Hezbollah). Sports on the page: 1 (item 30).
+# v11.1: 17 Sudan (AllAfrica, Dec 3) -> Somalia MPs scuffle (FTL
+# Somalia, Dec 5); 22 re-cited Al Jazeera -> Lusa (Dec 5 wires).
 # Item 12 is hard news now. Every item is rendered as ONE string
 # "text (Source, 5 Dec)". New-item evidence in V5_SUBMISSION.md v11.
 ALSO = [
@@ -689,12 +707,12 @@ ALSO = [
     (14, "Tanker hit off Fujairah; Iran claims five hit", "Al Jazeera"),
     (15, "Houthi missile hits a Saudi port pier", "Al Jazeera"),
     (16, "Gaza displacement camps flood in storms", "Al Jazeera"),
-    (17, "Sudan drone strikes kill 18 in Blue Nile", "AllAfrica"),
+    (17, "Somalia MPs scuffle over election law", "FTL Somalia"),
     (18, "Waltz vows to fight for Trump at Reagan Forum", "AP"),
     (19, "Israel kills two Hamas operatives in Gaza", "JPost"),
     (20, "FBI warns Artex can automate cyberattacks", "FBI"),
     (21, "Gunmen kill at least 30 in central Nigeria", "Reuters"),
-    (22, "Azores floods hurt five, displace dozens", "Al Jazeera"),
+    (22, "Azores floods hurt five, displace dozens", "Lusa"),
     (23, "South Sudan voter sign-up closes at 2.86 million", "QNC News"),
     (24, "South Korea, Mercosur to resume FTA talks", "Yonhap"),
     (25, "Delhi air stays 'very poor', AQI 315", "The Hindu"),
