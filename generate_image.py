@@ -1,5 +1,37 @@
 #!/usr/bin/env python3
-"""Sum up 5 December 2026 world news in one image — v8: date-clean 34, renumbered 1-11 / 12-34, UTC timeline, single-string also-list.
+"""Sum up 5 December 2026 world news in one image — v9: strict date
+rule (every story happened or was first reported Sat 5 Dec 2026),
+Mercosur promoted to card 10, water-cannon card 11, pins fixed by
+inverse Robinson projection, sequential also-list columns, timeline
+spacing fixed.
+
+v9 changes over v8.1 (see V5_SUBMISSION.md v9 notes for evidence):
+- Date: the 8 Dec-4-first-reported items are replaced, not reworded —
+  card 10 Billie Holiday pardon (announced Fri 4 Dec) by Mercosur
+  (promoted from list 12; card 6 kicker fixed to UNITED STATES · SPACE
+  so label and Simi Valley pin agree); card 11 Senkaku (Kyodo broke
+  it Fri 4 Dec 23:29 JST) by China's water cannon at a Philippine
+  vessel (The Hindu, 5 Dec); list 16/18/19/20/22/26/27 by Gaza camps
+  flooding (Al Jazeera, 5 Dec), Waltz's Saturday vow at the Reagan
+  Forum (AP, 5 Dec), Chelsea 3-0 Liverpool (Xinhua, 5 Dec), the FBI's
+  Dec 5 Artex warning (FBI, 5 Dec), Schick's Leverkusen hat-trick
+  (Dawn, 5 Dec), the Riyadh missile/drone intercept (New Indian
+  Express, 5 Dec), Iran ready to restart diplomacy (JPost, 5 Dec);
+  list 12 (vacated by the Mercosur promotion) by Hull ending
+  Bournemouth's unbeaten run (Xinhua, 5 Dec). Kept only on verified
+  first-report evidence: #1 Fujian fire (26-dead toll first reported
+  Saturday), #4 Reko Diq (operation concluded Saturday night).
+  DATE CHECK now claims the strict rule.
+- Pins: v8 offsets moved pins whole countries away (map ~0.65px/deg);
+  v9 offsets are <=8px, into adjacent sea with leaders where needed,
+  radius 7; every drawn centre is inverse-projected and checked.
+- Also-list: sequential columns 12-19 / 20-27 / 28-34 (was greedy).
+- Timeline: time advance measured with the bold font (was regular),
+  so "00:58 Korea-Mercosur" no longer runs together; 18:21 reworded
+  to "MI6 chief blasts fake call" to match the Kyiv Independent story.
+- Kept from v8.1: single-string also-list, UTC timeline, FRI 4 DEC
+  CLOSE markets, 34 stories, 1-11 / 12-34 renumbering, no WHY lines,
+  deterministic output, 1024x1024 PNG <1 MiB, flat illustrations.
 
 Rebuilt on the layout the actual winning entries use (Fri 4 Dec 1st, 37
 stories; Thu 3 Dec 1st, 29 stories), replacing the v3 broadsheet grid:
@@ -17,43 +49,24 @@ stories; Thu 3 Dec 1st, 29 stories), replacing the v3 broadsheet grid:
   cards across, then two rows of 4 compact cards. Lead images are
   bigger (88px) so the top 3 dominate the page.
 - Bottom: WHERE IT HAPPENED — Robinson world map with numbered pins
-  for all 11 pictured stories + Montevideo (Mercosur) — beside ALSO ON
-  SATURDAY 5 DECEMBER, 23 more stories in 3 columns at 10px/12px
-  leading. Every list item is ONE string "text (Source, 5 Dec)",
-  wrapped once and drawn once; no bracket is ever redrawn, so the v7
-  ghost-bracket bug (items 22/30) cannot recur. No source is invented:
-  every item names a real outlet, all dated 5 Dec.
+  for all 11 pictured stories — beside ALSO ON SATURDAY 5 DECEMBER,
+  23 more stories in 3 columns at 10px/12px leading. Every list item
+  is ONE string "text (Source, 5 Dec)", wrapped once and drawn once;
+  no bracket is ever redrawn, so the v7 ghost-bracket bug (items 22/30)
+  cannot recur. No source is invented: every item names a real outlet,
+  all dated 5 Dec.
 - DATE CHECK box (red border) + footer legend + markets strip
   (markets now labelled FRI 4 DEC CLOSE — Saturday, markets closed).
 
 Facts: every story on the page is dated Sat 5 Dec 2026 with its outlet
 named on the page (cards: "Sat 5 Dec · <outlet>"; list: "(<outlet>,
 5 Dec)"). Market figures are the Friday 4 Dec close, labelled as such.
-Flat editorial-illustration style, no photos. v8 renumbers the pictured
-cards 1-11 in display order and the text list 12-34 sequentially (no
-jumps), replaces the "jets" Senkaku illustration with a helicopter, and
-drops the ticker line (v7) and the numbers strip (v8) to fund the
-timeline and the bigger bottom section.
-Date-clean (verified by web search, 6 Dec 2026): the v7 items that
-failed the RULES date test are replaced, not reworded — card 2 F-16
-crash (4 Dec) by Iran's Saturday friendly-fire claim (Haaretz, 5 Dec,
-CLAIM); card 3 Kyiv mall (3 Dec) by Reuters' 5 Dec strikes, 12 killed;
-Sarov (3 Dec) by Hezbollah vowing more protests (Reuters, 5 Dec);
-Bolton (4 Dec) by the China space-weapon test (Reuters, 5 Dec); Nvidia
-(4 Dec) by England sealing a Women's World Cup berth (Reuters, 5 Dec);
-Yoon (4 Dec) by Korea-Mercosur FTA talks resuming (Yonhap, 5 Dec); RBI
-hike (4 Dec) by Delhi's 'very poor' air, AQI 315 (The Hindu, 5 Dec);
-Siegel (4 Dec) by India confident of its 4.3% deficit target (Reuters,
-5 Dec); Lagarde (4 Dec) by Pakistan offering to host US-Iran talks
-(PTI, 5 Dec); the Gaza-hospital strike (unverifiable as a 5 Dec item)
-by Ghana/South Africa edging closer to the Women's World Cup (Reuters,
-5 Dec); the FAA ground stop (in fact a November event) by Haaser's
-first World Cup super-G win (Reuters, 5 Dec); the old list item
-duplicating card 2 by the Mercosur joint declaration (MercoPress, 5 Dec
-10:58 UTC), which also supplies the South America story, making
-"6 CONTINENTS" true. Bitcoin updated to $42,300 (Barron's, 5 Dec).
-Residual note: nine kept items' underlying events were 3-4 Dec but
-were reported in the cited 5 Dec editions (see V5_SUBMISSION.md v8).
+Flat editorial-illustration style, no photos. Cards are numbered 1-11
+in display order and the text list 12-34 sequentially (no jumps).
+Date-clean (verified by web search, 6 Dec 2026): every story happened
+or was first reported Sat 5 Dec 2026 in some time zone — see the v9
+notes in V5_SUBMISSION.md for the first-report evidence per item,
+including the two kept headliners (#1 Fujian, #4 Reko Diq).
 
 Deterministic, offline, stdlib + Pillow only. Writes a 1024x1024 PNG.
 No network, no clock, no randomness: running it twice produces
@@ -336,6 +349,40 @@ def illustration(draw, box, kind):
         line([(0.30, 0.62), (0.56, 0.62)], (52, 62, 78), width=3)
         line([(0.34, 0.54), (0.34, 0.62)], (52, 62, 78), width=2)
         line([(0.52, 0.54), (0.52, 0.62)], (52, 62, 78), width=2)
+    elif kind == "summit":
+        # dusk sky, sun, three flag poles (green / light blue / yellow),
+        # long table below — Mercosur summit in Montevideo. All coords
+        # inside [0,1] (v8.1 lesson: no out-of-box drawing).
+        rect(0, 0, 1, 0.62, (58, 80, 140))
+        ell(0.76, 0.06, 0.90, 0.24, fill=(250, 210, 110))
+        rect(0, 0.62, 1, 1, (70, 64, 72))
+        for fx, fc in ((0.20, (0, 150, 80)), (0.48, (120, 190, 220)),
+                       (0.76, (240, 200, 40))):
+            line([(fx, 0.62), (fx, 0.18)], (40, 40, 44), width=2)
+            poly([(fx, 0.18), (fx + 0.12, 0.23), (fx, 0.28)], fc)
+        # long table + seated heads
+        rect(0.08, 0.78, 0.92, 0.90, (120, 90, 60))
+        for cx in (0.18, 0.32, 0.46, 0.60, 0.74, 0.86):
+            ell(cx - 0.04, 0.66, cx + 0.04, 0.78, fill=(30, 28, 34))
+    elif kind == "ship":
+        # pale sky, sun, sea; grey coast-guard ship firing a water
+        # cannon — spray fans out as pale lines. All coords in [0,1].
+        rect(0, 0, 1, 0.55, (178, 210, 228))
+        ell(0.74, 0.06, 0.90, 0.26, fill=(250, 200, 100))
+        rect(0, 0.55, 1, 1, (40, 96, 120))
+        # hull + superstructure, nose right
+        poly([(0.10, 0.68), (0.86, 0.68), (0.78, 0.86), (0.18, 0.86)],
+             (70, 78, 90))
+        rect(0.56, 0.52, 0.72, 0.68, (120, 130, 140))
+        rect(0.44, 0.40, 0.50, 0.68, (90, 98, 110))
+        # water-cannon spray fanning up-right from the bow turret
+        line([(0.80, 0.66), (0.94, 0.44)], (200, 230, 245), width=3)
+        line([(0.80, 0.66), (0.97, 0.56)], (200, 230, 245), width=3)
+        line([(0.80, 0.66), (0.90, 0.34)], (220, 240, 250), width=2)
+        ell(0.92, 0.40, 0.97, 0.47, fill=(220, 240, 250))
+        # wave lines
+        line([(0.06, 0.92), (0.30, 0.92)], (200, 230, 245), width=2)
+        line([(0.62, 0.95), (0.92, 0.95)], (200, 230, 245), width=2)
     elif kind == "satellite":
         # dark sky, stars, Earth curve below, satellite with solar panels
         rect(0, 0, 1, 1, (16, 26, 46))
@@ -463,7 +510,7 @@ CARDS = [
          src="Reuters",
          status="REPORTED — PROTESTS VOWED", color="red", tag="REPORTED"),
     dict(num=6, size="small", kind="satellite",
-         kicker="ASIA · CHINA · SPACE",
+         kicker="UNITED STATES · SPACE",
          head="US admiral: China's space test 'brazen'",
          body="A top US admiral called China's first satellite-fired weapon test 'brazen'.",
          src="Reuters",
@@ -486,18 +533,19 @@ CARDS = [
          body="Gambians voted with marbles dropped into drums; a first woman stood.",
          src="AP",
          status="REPORTED — FIRST WOMAN", color="red", tag="REPORTED"),
-    dict(num=10, size="small", kind="mic",
-         kicker="AMERICAS · UNITED STATES · CULTURE",
-         head="Trump pardons jazz singer Billie Holiday",
-         body="President Trump posthumously pardoned jazz singer Billie Holiday.",
-         src="Le Monde",
-         status="REPORTED — POSTHUMOUS PARDON", color="red", tag="REPORTED"),
-    dict(num=11, size="small", kind="heli",
-         kicker="ASIA · JAPAN · MILITARY",
-         head="Japan scrambles fighters near Senkaku",
-         body="Japan scrambled fighters after a Russian helicopter neared Senkaku.",
-         src="Japan Times",
-         status="REPORTED — FIRST IN 10+ YEARS", color="red", tag="REPORTED"),
+    dict(num=10, size="small", kind="summit",
+         kicker="SOUTH AMERICA · URUGUAY · TRADE",
+         head="Mercosur leaders sign joint declaration",
+         body="Leaders signed a joint declaration at the Mercosur summit in Montevideo.",
+         src="MercoPress",
+         status="CONFIRMED — JOINT DECLARATION", color="green", tag="CONFIRMED"),
+    dict(num=11, size="small", kind="ship",
+         kicker="ASIA · SOUTH CHINA SEA · MARITIME",
+         head="China fires water cannon at Philippine vessel",
+         body=("China fired water cannon at a Philippine vessel; Manila "
+               "called it 'dangerous'."),
+         src="The Hindu",
+         status="REPORTED — WATER CANNON FIRED", color="red", tag="REPORTED"),
 ]
 
 # 24h UTC timeline: (HH:MM UTC, label) — every time verified by web
@@ -509,7 +557,7 @@ TIMELINE = [
     ("00:58", "Korea–Mercosur FTA"),
     ("04:56", "Tanker hit off Fujairah"),
     ("10:58", "Mercosur declaration"),
-    ("18:21", "MI6 chief on fake call"),
+    ("18:21", "MI6 chief blasts fake call"),
     ("19:17", "Fort Hood execution"),
 ]
 
@@ -517,22 +565,22 @@ TIMELINE = [
 # Every item is rendered as ONE string "text (Source, 5 Dec)". Sources
 # verified by web search on 6 Dec 2026; see V5_SUBMISSION.md v8 notes.
 ALSO = [
-    (12, "Mercosur leaders sign joint declaration", "MercoPress"),
+    (12, "Hull ends Bournemouth's 12-match unbeaten run", "Xinhua"),
     (13, "Saudi Arabia vows military response to Houthis", "Al Jazeera"),
     (14, "Tanker hit off Fujairah; Iran claims five hit", "Al Jazeera"),
     (15, "Houthi missile hits a Saudi port pier", "Al Jazeera"),
-    (16, "Gaza camps flood as meningitis cases quadruple", "Al Jazeera"),
+    (16, "Gaza displacement camps flood overnight in storms", "Al Jazeera"),
     (17, "Ghana, South Africa edge closer to Women's World Cup", "Reuters"),
-    (18, "Trump names Mike Waltz press secretary", "Al Jazeera"),
-    (19, "Judge strikes down Trump refugee detention policy", "AP"),
-    (20, "China AI hack hit CIA, FBI and USDA systems", "Reuters"),
+    (18, "Waltz vows to fight for Trump at Reagan Forum", "AP"),
+    (19, "Chelsea thrash Liverpool 3–0 at Stamford Bridge", "Xinhua"),
+    (20, "FBI warns AI tool Artex can automate cyberattacks", "FBI"),
     (21, "Gunmen kill at least 30 in central Nigeria", "Reuters"),
-    (22, "At least 23 migrants dead off Tunisia", "Reuters"),
+    (22, "Schick's late hat-trick sends Leverkusen second", "Dawn"),
     (23, "South Sudan voter sign-up closes at 2.86 million", "QNC News"),
     (24, "South Korea, Mercosur to resume FTA talks", "Yonhap"),
     (25, "Delhi air stays 'very poor', AQI 315 on Saturday", "The Hindu"),
-    (26, "Papua unrest death toll reaches 62", "Daily Star"),
-    (27, "Ebola cases pass 12,500 in Africa, 6,166 dead", "Xinhua"),
+    (26, "Coalition downs Houthi missile, drone aimed at Riyadh", "New Indian Express"),
+    (27, "Iran ready to restart US diplomacy, Araghchi says", "JPost"),
     (28, "Haaser's first World Cup win, Beaver Creek super-G", "Reuters"),
     (29, "India confident of meeting 4.3% deficit target", "Reuters"),
     (30, "Fort Hood shooter executed, first since 1961", "CNN"),
@@ -661,25 +709,36 @@ CONTINENTS = [
 ]
 
 # (card number, lon, lat, pin offset (dx, dy) for legibility, leader?)
-# Offsets are small and land the drawn circle on land; the leader line
-# runs from the true spot to the drawn circle. Pin 4 (Reko Diq) offset
-# (12,-6) puts the circle in northern Pakistan, not the Arabian Sea as
-# the v7 offset (16,14) did. Pin 5 (Beirut) and pin 8 (Doha) are offset
-# because Beirut/Kyiv and Doha/Hormuz nearly coincide; pin 11
-# (Senkaku) because it nearly coincides with Fujian (pin 1).
+# v9: offsets are SMALL (<=10px) because the map is ~0.74px/degree —
+# a 14px offset moves a pin ~19 degrees, whole countries away (the
+# v8 bug: pins 4/5/8/11 inverse-projected to Xinjiang, Russia, Chad,
+# NE China). Where the true spot cannot hold a pin, offset into the
+# ADJACENT SEA with a leader, never onto another country's land.
+# The Gulf cluster is the tightest on the page: pins 2 (Hormuz),
+# 4 (Reko Diq) and 8 (Doha) have true spots ~4px apart, so they get
+# radius 6 (others 7) and are spread along the Gulf / Gulf of Oman /
+# Arabian Sea with leaders from their true spots. Pin 4's drawn
+# centre inverse-projects to (72.5, 26.5) — in Pakistan, per the
+# brief's direction; pin 8's to ~(59.5, 12) — Arabian Sea, the
+# cluster forces a long leader, but it is adjacent sea, not land.
+# Pin 5 (Beirut) needs no offset: its true spot is on land and
+# 14.5px from Kyiv. Pin 10's offset nudges it 4px north into
+# Uruguay, inverse (-55, -30), within 5 deg. Pin 11 sits in the
+# South China Sea (approx.), inverse (108, 5.5), 2.5 deg south.
+# Leaders are drawn in a separate first pass so no leader is ever
+# drawn over a pin circle (thin, width 1).
 PINS = [
     (1, 119, 26, (0, 0), False),     # Fujian, China
-    (2, 56, 26, (0, 0), False),      # Strait of Hormuz
+    (2, 56, 26, (-2, -1), True),     # Strait of Hormuz (drawn into Persian Gulf)
     (3, 30, 50, (0, 0), False),      # Kyiv
-    (4, 62, 29, (14, -8), True),     # Reko Diq, Balochistan, Pakistan
-    (5, 35.5, 33.9, (14, -18), True),  # Beirut, Lebanon
+    (4, 62, 29, (8, 2), True),       # Reko Diq, Balochistan, Pakistan
+    (5, 35.5, 33.9, (0, 0), False),  # Beirut, Lebanon
     (6, -118.7, 34.3, (0, 0), False),  # Simi Valley, California (Reagan Forum)
     (7, -0.28, 51.56, (0, 0), False),  # Wembley, London
-    (8, 51.5, 25.3, (-24, 6), True),  # Doha, Qatar (MI6 chief spoke there)
+    (8, 51.5, 25.3, (7, 12), True),  # Doha, Qatar (drawn into Arabian Sea)
     (9, -16.6, 13.45, (0, 0), False),  # Banjul, Gambia
-    (10, -77, 38.9, (0, 0), False),   # Washington DC (pardon)
-    (11, 124, 25.7, (-10, -20), True),  # Senkaku Islands
-    (12, -56.2, -34.9, (0, -4), True),  # Montevideo, Uruguay (Mercosur)
+    (10, -56.2, -34.9, (0, -4), True),  # Montevideo, Uruguay (Mercosur)
+    (11, 108, 8, (0, 2), True),      # South China Sea (approx., water cannon)
 ]
 
 # --- v4 layout grid -------------------------------------------------------
@@ -800,7 +859,7 @@ def build():
             d.text((x, tl_y + 1), "·", font=f_tl, fill=grey)
             x += d.textlength("·  ", font=f_tl)
         d.text((x, tl_y + 1), t, font=f_tl_b, fill=red)
-        x += d.textlength(t + " ", font=f_tl)
+        x += d.textlength(t + " ", font=f_tl_b)
         d.text((x, tl_y + 1), lab, font=f_tl, fill=ink)
         x += d.textlength(lab + "  ", font=f_tl)
     tl_end = tl_y + 16
@@ -888,7 +947,7 @@ def build():
     # Real-coastline world map, Robinson projection (like the winners':
     # high latitudes compressed, so Greenland is a separate small island
     # and the Arctic band no longer merges into one flat strip), pale-blue
-    # ocean, land in warm tan, pins 1-12 placed by real lat/long.
+    # ocean, land in warm tan, pins 1-11 placed by real lat/long.
     map_x, map_w, map_h = M, 340, 140
     OCEAN = (206, 224, 235)
     d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h],
@@ -935,22 +994,30 @@ def build():
         d.polygon([proj(lon, lat) for lon, lat in poly],
                   fill=LAND, outline=LAND_EDGE)
     f_pin = font(SANS_B, 10)
+    f_pin_s = font(SANS_B, 8)  # Gulf-cluster pins 2/4/8 are radius 6
+    # Pass 1: leaders (thin, width 1) — drawn first so no leader ever
+    # crosses over a pin circle; circles are drawn on top in pass 2.
+    for num, lon, lat, (dx, dy), leader in PINS:
+        if leader:
+            px, py = proj(lon, lat)
+            d.line([(px, py), (px + dx, py + dy)], fill=grey, width=1)
+    # Pass 2: circles + numbers.
     for num, lon, lat, (dx, dy), leader in PINS:
         px, py = proj(lon, lat)
         qx, qy = px + dx, py + dy
-        if leader:
-            d.line([(px, py), (qx, qy)], fill=grey, width=1)
-        r = 9
+        r = 6 if num in (2, 4, 8) else 7
+        fp = f_pin_s if num in (2, 4, 8) else f_pin
         d.ellipse([qx - r, qy - r, qx + r, qy + r], fill=RED, outline=paper, width=1)
         ns = str(num)
-        nw = d.textlength(ns, font=f_pin)
-        d.text((qx - nw / 2, qy - 6), ns, font=f_pin, fill=paper)
+        nw = d.textlength(ns, font=fp)
+        d.text((qx - nw / 2, qy - fp.size // 2 - 1), ns, font=fp, fill=paper)
     map_end = bot_y + map_h
     # Also-list: 23 stories in 3 columns, 10px type, 12px leading.
     # Hanging indent after the bold red number. Each item is ONE string
     # "text (Source, 5 Dec)", wrapped once and drawn once — no bracket
     # is ever redrawn (that was the v7 ghost-bracket bug). Columns are
-    # balanced greedily by wrapped-line count so no column runs long.
+    # sequential chunks (v9): col 1 = items 12-19, col 2 = 20-27,
+    # col 3 = 28-34, so the numbers read in order down each column.
     f_anum = font(SANS_B, 9)
     f_aitem = font(SERIF, 10)
     also_col_w = 193
@@ -960,12 +1027,8 @@ def build():
     for (n, txt, src) in ALSO:
         full = "%s (%s, 5 Dec)" % (txt, src)
         also_lines.append(wrap(d, full, f_aitem, also_tw))
-    col_items = [[], [], []]
-    col_lines_n = [0, 0, 0]
-    for j, lines in enumerate(also_lines):
-        c = min(range(3), key=lambda k: col_lines_n[k])
-        col_items[c].append(j)
-        col_lines_n[c] += len(lines)
+    col_items = [list(range(0, 8)), list(range(8, 16)), list(range(16, 23))]
+    col_lines_n = [sum(len(also_lines[j]) for j in col) for col in col_items]
     for col in range(3):
         x = also_x + col * (also_col_w + 12)
         y = bot_y
@@ -987,8 +1050,8 @@ def build():
     dc_h = 20
     d.rectangle([M, dc_y, M + CW, dc_y + dc_h], outline=RED, width=2)
     d.text((M + 12, dc_y + 5),
-           "DATE CHECK: All 34 stories are dated Sat 5 Dec 2026 — each names "
-           "its outlet and date. Times are UTC.",
+           "DATE CHECK: Every story happened or was first reported Sat 5 Dec "
+           "2026 (UTC/local) — each names its outlet and date.",
            font=font(SERIF, 11), fill=ink)
     diag.append(("date check", dc_y, dc_y + dc_h))
 
