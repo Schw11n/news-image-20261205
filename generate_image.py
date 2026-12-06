@@ -1,9 +1,36 @@
 #!/usr/bin/env python3
-"""Sum up 5 December 2026 world news in one image — v9: strict date
-rule (every story happened or was first reported Sat 5 Dec 2026),
-Mercosur promoted to card 10, water-cannon card 11, pins fixed by
-inverse Robinson projection, sequential also-list columns, timeline
-spacing fixed.
+"""Sum up 5 December 2026 world news in one image — v10: card 10 now
+cites MercoPress / AP (CONFIRMED stands: AP's Dec 5 Buenos Aires piece
+covers the summit and its joint statement); orphan "Dec)" wraps killed
+in the also-list (11 items trimmed to 2 lines); small-card illustrations
+raised 34px -> 54px, big row tightened (lead images 88 -> 78); map
+enlarged 140 -> 195px with a BY CONTINENT strip (6 continents, ME
+folded into Asia, counts sum to 34) filling the space below it.
+
+v10 changes over v9 (see V5_SUBMISSION.md v10 notes for evidence):
+- Card 10 source line "MercoPress" -> "MercoPress / AP": AP's Dec 5
+  piece (Buenos Aires, Dec 5) reports the Montevideo summit and the
+  joint statement at its close; MercoPress 10:58 UTC Dec 5 reports the
+  joint declaration itself — two outlets, CONFIRMED stands.
+- Timeline 18:21 KEPT as "MI6 chief blasts fake call": the Kyiv
+  Independent headline (2026-12-05T18:21:40Z) is "MI6 chief blasts
+  fake Macron-Burnham call, warns of Russian disinformation" — the
+  Doha remarks did include blasting the fake call, so it is coherent
+  with card 8 (same speech, AI-warning strand) and item 32.
+- Also-list: 11 items trimmed 1-2 words each so every item fits 2
+  lines (no lone "Dec)" on a 3rd line); col line counts 20/20/18 ->
+  16/17/14, freeing ~36px. Item 26 stays 3 lines (its 3rd line is a
+  full "Express, 5 Dec)", not an orphan).
+- Layout: BIG_IMG_H 88 -> 78, SMALL_IMG_H 34 -> 54, source line pinned
+  4px tighter (card_h - 16); map 140 -> 195px; BY CONTINENT strip
+  under the bottom section (Asia 15, Europe 7, N. America 6, Africa 4,
+  S. America 1, Oceania 1 = 34).
+- Pins re-checked by inverse Robinson projection at the new map
+  scale (see v10 notes).
+- Kept from v9: strict DATE CHECK wording, 34 stories, 1-11 / 12-34
+  renumbering, Mercosur card 10, water-cannon card 11, UTC timeline,
+  FRI 4 DEC CLOSE markets, single-string also-list, deterministic
+  output, 1024x1024 PNG <1 MiB, flat illustrations.
 
 v9 changes over v8.1 (see V5_SUBMISSION.md v9 notes for evidence):
 - Date: the 8 Dec-4-first-reported items are replaced, not reworded —
@@ -537,7 +564,7 @@ CARDS = [
          kicker="SOUTH AMERICA · URUGUAY · TRADE",
          head="Mercosur leaders sign joint declaration",
          body="Leaders signed a joint declaration at the Mercosur summit in Montevideo.",
-         src="MercoPress",
+         src="MercoPress / AP",
          status="CONFIRMED — JOINT DECLARATION", color="green", tag="CONFIRMED"),
     dict(num=11, size="small", kind="ship",
          kicker="ASIA · SOUTH CHINA SEA · MARITIME",
@@ -565,29 +592,29 @@ TIMELINE = [
 # Every item is rendered as ONE string "text (Source, 5 Dec)". Sources
 # verified by web search on 6 Dec 2026; see V5_SUBMISSION.md v8 notes.
 ALSO = [
-    (12, "Hull ends Bournemouth's 12-match unbeaten run", "Xinhua"),
-    (13, "Saudi Arabia vows military response to Houthis", "Al Jazeera"),
+    (12, "Hull ends Bournemouth's 12-match run", "Xinhua"),
+    (13, "Saudi vows military response to Houthis", "Al Jazeera"),
     (14, "Tanker hit off Fujairah; Iran claims five hit", "Al Jazeera"),
     (15, "Houthi missile hits a Saudi port pier", "Al Jazeera"),
-    (16, "Gaza displacement camps flood overnight in storms", "Al Jazeera"),
-    (17, "Ghana, South Africa edge closer to Women's World Cup", "Reuters"),
+    (16, "Gaza displacement camps flood in storms", "Al Jazeera"),
+    (17, "Ghana, S. Africa near Women's World Cup", "Reuters"),
     (18, "Waltz vows to fight for Trump at Reagan Forum", "AP"),
     (19, "Chelsea thrash Liverpool 3–0 at Stamford Bridge", "Xinhua"),
-    (20, "FBI warns AI tool Artex can automate cyberattacks", "FBI"),
+    (20, "FBI warns Artex can automate cyberattacks", "FBI"),
     (21, "Gunmen kill at least 30 in central Nigeria", "Reuters"),
     (22, "Schick's late hat-trick sends Leverkusen second", "Dawn"),
     (23, "South Sudan voter sign-up closes at 2.86 million", "QNC News"),
     (24, "South Korea, Mercosur to resume FTA talks", "Yonhap"),
-    (25, "Delhi air stays 'very poor', AQI 315 on Saturday", "The Hindu"),
+    (25, "Delhi air stays 'very poor', AQI 315", "The Hindu"),
     (26, "Coalition downs Houthi missile, drone aimed at Riyadh", "New Indian Express"),
-    (27, "Iran ready to restart US diplomacy, Araghchi says", "JPost"),
-    (28, "Haaser's first World Cup win, Beaver Creek super-G", "Reuters"),
+    (27, "Iran ready to restart US diplomacy", "JPost"),
+    (28, "Haaser's first World Cup win, Beaver Creek", "Reuters"),
     (29, "India confident of meeting 4.3% deficit target", "Reuters"),
     (30, "Fort Hood shooter executed, first since 1961", "CNN"),
-    (31, "Bitcoin falls 17% to $42,300, lowest since Jan 2024", "Barron's"),
-    (32, "France and UK denounce Kremlin fake-call disinformation", "CNA"),
+    (31, "Bitcoin falls 17% to $42,300, 2-year low", "Barron's"),
+    (32, "France, UK denounce Kremlin fake call", "CNA"),
     (33, "Nauru requires HIV tests for travellers via Fiji", "AFP"),
-    (34, "Pakistan PM offers to host US–Iran talks in Islamabad", "PTI"),
+    (34, "Pakistan PM offers to host US–Iran talks", "PTI"),
 ]
 
 # World map: real coastlines, Natural Earth 110m land (public domain),
@@ -721,6 +748,12 @@ CONTINENTS = [
 # centre inverse-projects to (72.5, 26.5) — in Pakistan, per the
 # brief's direction; pin 8's to ~(59.5, 12) — Arabian Sea, the
 # cluster forces a long leader, but it is adjacent sea, not land.
+# v10: the taller map (~0.94px/deg) spreads the Gulf cluster enough
+# that pin 8 can sit on the peninsula's SE coast (offset (5,7),
+# inverse (56.3, 18.7), Oman coast) with a short 8.6px leader from
+# Doha, once pin 2 moves 3px north (offset (-2,-4), inverse
+# (54.4, 29.7), still within 5 deg). Pin 4's drawn centre
+# inverse-projects to (70.5, 27.1) — in Pakistan (Sindh).
 # Pin 5 (Beirut) needs no offset: its true spot is on land and
 # 14.5px from Kyiv. Pin 10's offset nudges it 4px north into
 # Uruguay, inverse (-55, -30), within 5 deg. Pin 11 sits in the
@@ -729,13 +762,13 @@ CONTINENTS = [
 # drawn over a pin circle (thin, width 1).
 PINS = [
     (1, 119, 26, (0, 0), False),     # Fujian, China
-    (2, 56, 26, (-2, -1), True),     # Strait of Hormuz (drawn into Persian Gulf)
+    (2, 56, 26, (-2, -4), True),     # Strait of Hormuz (drawn on the Gulf's north shore)
     (3, 30, 50, (0, 0), False),      # Kyiv
     (4, 62, 29, (8, 2), True),       # Reko Diq, Balochistan, Pakistan
     (5, 35.5, 33.9, (0, 0), False),  # Beirut, Lebanon
     (6, -118.7, 34.3, (0, 0), False),  # Simi Valley, California (Reagan Forum)
     (7, -0.28, 51.56, (0, 0), False),  # Wembley, London
-    (8, 51.5, 25.3, (7, 12), True),  # Doha, Qatar (drawn into Arabian Sea)
+    (8, 51.5, 25.3, (5, 7), True),   # Doha, Qatar (drawn on the peninsula's SE coast, leader from Doha)
     (9, -16.6, 13.45, (0, 0), False),  # Banjul, Gambia
     (10, -56.2, -34.9, (0, -4), True),  # Montevideo, Uruguay (Mercosur)
     (11, 108, 8, (0, 2), True),      # South China Sea (approx., water cannon)
@@ -752,8 +785,8 @@ CARD_BG = (253, 251, 246)
 CARD_EDGE = (200, 198, 192)
 LAND = (222, 208, 175)
 LAND_EDGE = (150, 140, 120)
-BIG_IMG_H = 88
-SMALL_IMG_H = 34
+BIG_IMG_H = 78
+SMALL_IMG_H = 54
 
 
 def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body,
@@ -794,7 +827,7 @@ def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body,
     y = draw_wrapped(d, tx, y, card["body"], f_body, tw, ink, leading=body_lead)
     y += 4
     # source line + confidence tag, pinned to the card bottom
-    src_y = cy + card_h - 20
+    src_y = cy + card_h - 16
     d.text((tx, src_y), "Sat 5 Dec · " + card["src"], font=f_src, fill=grey)
     tag = card["tag"]
     tag_c = GREEN if card["tag"] in ("CONFIRMED", "OFFICIAL") else RED
@@ -810,7 +843,7 @@ def card_content_height(d, card, tw, f_head, f_body, head_lead,
     h += 14  # kicker line
     h += len(wrap(d, card["head"], f_head, tw)) * head_lead + 4
     h += len(wrap(d, card["body"], f_body, tw)) * body_lead + 4
-    h += 20  # source line + bottom padding
+    h += 16  # source line + bottom padding
     return h
 
 
@@ -948,7 +981,7 @@ def build():
     # high latitudes compressed, so Greenland is a separate small island
     # and the Arctic band no longer merges into one flat strip), pale-blue
     # ocean, land in warm tan, pins 1-11 placed by real lat/long.
-    map_x, map_w, map_h = M, 340, 140
+    map_x, map_w, map_h = M, 340, 195
     OCEAN = (206, 224, 235)
     d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h],
                 fill=OCEAN, outline=ink, width=1)
@@ -1045,8 +1078,27 @@ def build():
     diag.append(("bottom", bot_y, max(map_end, items_end)))
     diag.append(("also cols", col_lines_n[0], max(col_lines_n)))
 
+    # --- BY CONTINENT strip: one compact line under the bottom section,
+    # --- above DATE CHECK. 6-continent count (Middle East folded into
+    # --- Asia, so the title matches the masthead's "6 CONTINENTS"):
+    # --- Asia 15 (cards 1,2,4,5,11 + list 13,14,15,16,24,25,26,27,29,34),
+    # --- Europe 7 (cards 3,7,8 + list 12,19,22,32), N. America 6 (card 6
+    # --- + list 18,20,28,30,31), Africa 4 (card 9 + list 17,21,23),
+    # --- S. America 1 (card 10), Oceania 1 (list 33 Nauru) = 34.
+    # --- Two judgement calls, both recorded: list 24 (Korea–Mercosur
+    # --- talks) counts as Asia by first-named party / Yonhap dateline;
+    # --- list 31 (Bitcoin, placeless global market) counts as N. America
+    # --- by USD price / Barron's US reporting.
+    strip_y = max(map_end, items_end) + 8
+    d.text((M, strip_y), "BY CONTINENT — ", font=font(SANS_B, 11), fill=red)
+    strip_txt = ("ASIA 15 · EUROPE 7 · N. AMERICA 6 · AFRICA 4 · "
+                 "S. AMERICA 1 · OCEANIA 1 · TOTAL 34")
+    sx = M + d.textlength("BY CONTINENT — ", font=font(SANS_B, 11))
+    d.text((sx, strip_y), strip_txt, font=font(SANS, 11), fill=ink)
+    diag.append(("continent strip", strip_y, strip_y + 13))
+
     # --- DATE CHECK box (red border) ---------------------------------------
-    dc_y = max(map_end, items_end) + 10
+    dc_y = strip_y + 13 + 8
     dc_h = 20
     d.rectangle([M, dc_y, M + CW, dc_y + dc_h], outline=RED, width=2)
     d.text((M + 12, dc_y + 5),
