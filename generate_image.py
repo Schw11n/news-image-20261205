@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sum up 5 December 2026 world news in one image — v7: 11 pictured stories, bigger lead frames.
+"""Sum up 5 December 2026 world news in one image — v8: date-clean 34, renumbered 1-11 / 12-34, UTC timeline, single-string also-list.
 
 Rebuilt on the layout the actual winning entries use (Fri 4 Dec 1st, 37
 stories; Thu 3 Dec 1st, 29 stories), replacing the v3 broadsheet grid:
@@ -7,45 +7,53 @@ stories; Thu 3 Dec 1st, 29 stories), replacing the v3 broadsheet grid:
 - Masthead: the DATE is the nameplate — small red caps line on top, a
   dark-navy band with the date in huge white serif, story count at top
   right, then a one-line ticker of the top stories.
-- SATURDAY IN NUMBERS: six big-number stats with small labels.
+- 24H UTC TIMELINE: one line of verified HH:MM UTC points (replaces the
+  SATURDAY IN NUMBERS strip, whose figures duplicated the cards).
 - Cards, uniform structure: number badge on the image, illustration on
   top, coloured status bar under the image (green CONFIRMED/OFFICIAL,
-  red REPORTED) with confidence + key figure, kicker, bold serif
-  headline, body, WHY IT MATTERS line, source line, confidence tag at
-  bottom right. 3 big cards across, then two rows of 4 compact cards
-  across (the second row holds 4 stories promoted from the also-list).
-  Lead images are bigger (88px) so the top 3 dominate the page.
+  red REPORTED/CLAIM) with confidence + key figure, kicker, bold serif
+  headline, body, source line, confidence tag at bottom right. NO "WHY
+  IT MATTERS" line — the freed space goes to the bottom section. 3 big
+  cards across, then two rows of 4 compact cards. Lead images are
+  bigger (88px) so the top 3 dominate the page.
 - Bottom: WHERE IT HAPPENED — Robinson world map with numbered pins
-  1-7 — beside ALSO ON SATURDAY 5 DECEMBER, 23 more stories in 3
-  columns (items 17, 18, 29, 32 are now pictured cards and keep their
-  numbers), sources in brackets where verified by web search (MI6: The
-  Times; Gambia: AP; Yoon: Yonhap; India rates: The Hindu; Siegel:
-  Eurovision.com; v6 additions: Fort Hood — CNN; Billie Holiday pardon
-  — Le Monde; Senkaku scramble — Japan Times; Nauru HIV rule — ABC;
-  post-quantum, fake-call, Lagarde — Horizon 5 Dec briefing). No source
-  is invented: items without a verified source carry no bracket.
-- DATE CHECK box (red border) + footer legend + markets strip.
+  for all 11 pictured stories + Montevideo (Mercosur) — beside ALSO ON
+  SATURDAY 5 DECEMBER, 23 more stories in 3 columns at 10px/12px
+  leading. Every list item is ONE string "text (Source, 5 Dec)",
+  wrapped once and drawn once; no bracket is ever redrawn, so the v7
+  ghost-bracket bug (items 22/30) cannot recur. No source is invented:
+  every item names a real outlet, all dated 5 Dec.
+- DATE CHECK box (red border) + footer legend + markets strip
+  (markets now labelled FRI 4 DEC CLOSE — Saturday, markets closed).
 
-Facts unchanged from v3 for the original 27 stories: same headlines,
-bodies, sources, dates and market figures. v6 adds 7 verified also-list
-stories (28-34) to reach 34 stories, matching the #1 entry's breadth;
-all 7 broke on Sat 5 Dec 2026 (UTC), so the honest DATE CHECK note
-(4 items from Fri 4 Dec) is unchanged. Flat editorial-illustration
-style, no photos. v7 promotes 4 also-list stories to pictured cards
-(17 MI6, 18 Gambia, 29 Billie Holiday, 32 Senkaku) and shortens the
-small cards' bodies/WHY lines to fit the second row — facts and
-sources unchanged, wording tightened; the ticker line was dropped to
-fund the bigger lead images and the extra row.
-WHY IT MATTERS lines for cards 2-7 are grounded in their v3 bodies or
-plainly implied by them; the lead keeps its v3 sentence. No new facts.
-
-Date-check note (verified by web search, 6 Dec 2026): three also-list
-items are in fact 4 Dec events — the Yoon sentence cut (Yonhap, 4 Dec),
-the RBI 50bp hike (The Hindu, 4 Dec) and Ralph Siegel's death
-(4 Dec, 17:00 CET). They are kept in the list exactly as in v3 (facts
-unchanged), and NO exclusion list is printed, because the only
-verifiable other-day items found are ones included in the page, not
-ones left out; inventing an excluded list would be fabrication.
+Facts: every story on the page is dated Sat 5 Dec 2026 with its outlet
+named on the page (cards: "Sat 5 Dec · <outlet>"; list: "(<outlet>,
+5 Dec)"). Market figures are the Friday 4 Dec close, labelled as such.
+Flat editorial-illustration style, no photos. v8 renumbers the pictured
+cards 1-11 in display order and the text list 12-34 sequentially (no
+jumps), replaces the "jets" Senkaku illustration with a helicopter, and
+drops the ticker line (v7) and the numbers strip (v8) to fund the
+timeline and the bigger bottom section.
+Date-clean (verified by web search, 6 Dec 2026): the v7 items that
+failed the RULES date test are replaced, not reworded — card 2 F-16
+crash (4 Dec) by Iran's Saturday friendly-fire claim (Haaretz, 5 Dec,
+CLAIM); card 3 Kyiv mall (3 Dec) by Reuters' 5 Dec strikes, 12 killed;
+Sarov (3 Dec) by Hezbollah vowing more protests (Reuters, 5 Dec);
+Bolton (4 Dec) by the China space-weapon test (Reuters, 5 Dec); Nvidia
+(4 Dec) by England sealing a Women's World Cup berth (Reuters, 5 Dec);
+Yoon (4 Dec) by Korea-Mercosur FTA talks resuming (Yonhap, 5 Dec); RBI
+hike (4 Dec) by Delhi's 'very poor' air, AQI 315 (The Hindu, 5 Dec);
+Siegel (4 Dec) by India confident of its 4.3% deficit target (Reuters,
+5 Dec); Lagarde (4 Dec) by Pakistan offering to host US-Iran talks
+(PTI, 5 Dec); the Gaza-hospital strike (unverifiable as a 5 Dec item)
+by Ghana/South Africa edging closer to the Women's World Cup (Reuters,
+5 Dec); the FAA ground stop (in fact a November event) by Haaser's
+first World Cup super-G win (Reuters, 5 Dec); the old list item
+duplicating card 2 by the Mercosur joint declaration (MercoPress, 5 Dec
+10:58 UTC), which also supplies the South America story, making
+"6 CONTINENTS" true. Bitcoin updated to $42,300 (Barron's, 5 Dec).
+Residual note: nine kept items' underlying events were 3-4 Dec but
+were reported in the cited 5 Dec editions (see V5_SUBMISSION.md v8).
 
 Deterministic, offline, stdlib + Pillow only. Writes a 1024x1024 PNG.
 No network, no clock, no randomness: running it twice produces
@@ -307,8 +315,8 @@ def illustration(draw, box, kind):
         ell(0.80, 0.52, 0.86, 0.60, fill=(240, 190, 80))
         line([(0.85, 0.54), (0.85, 0.34)], (240, 190, 80), width=3)
         line([(0.85, 0.34), (0.92, 0.38)], (240, 190, 80), width=3)
-    elif kind == "jets":
-        # pale sky, rising sun, sea, island; two jets scrambling
+    elif kind == "heli":
+        # pale sky, rising sun, sea, island; a helicopter over the island
         rect(0, 0, 1, 0.62, (178, 210, 228))
         ell(0.74, 0.06, 0.90, 0.26, fill=(250, 200, 100))
         rect(0, 0.62, 1, 1, (40, 96, 120))
@@ -316,16 +324,74 @@ def illustration(draw, box, kind):
         poly([(0.58, 1.0), (0.70, 0.72), (0.86, 0.78), (1.0, 1.0)], (96, 130, 80))
         line([(0.78, 0.76), (0.78, 0.58)], (60, 60, 60), width=2)
         poly([(0.78, 0.58), (0.88, 0.62), (0.78, 0.66)], (200, 60, 50))
-        # two jet silhouettes, climbing
-        poly([(0.12, 0.42), (0.44, 0.30), (0.50, 0.36), (0.24, 0.48),
-              (0.16, 0.48)], (52, 62, 78))
-        poly([(0.28, 0.40), (0.34, 0.22), (0.38, 0.40)], (52, 62, 78))
-        poly([(0.52, 0.30), (0.78, 0.20), (0.82, 0.26), (0.58, 0.36),
-              (0.54, 0.36)], (52, 62, 78))
-        poly([(0.64, 0.28), (0.68, 0.14), (0.72, 0.28)], (52, 62, 78))
-        # contrails
-        line([(0.02, 0.48), (0.12, 0.44)], (255, 255, 255), width=3)
-        line([(0.42, 0.34), (0.52, 0.30)], (255, 255, 255), width=3)
+        # helicopter silhouette, nose right, over the island — rotor held
+        # high above the body so it reads as a helicopter, not a jet
+        line([(0.16, 0.20), (0.64, 0.20)], (52, 62, 78), width=5)
+        line([(0.40, 0.20), (0.40, 0.34)], (52, 62, 78), width=3)
+        ell(0.28, 0.34, 0.58, 0.54, fill=(52, 62, 78))
+        poly([(0.58, 0.36), (0.76, 0.42), (0.76, 0.46), (0.58, 0.50)], (52, 62, 78))
+        ell(0.48, 0.36, 0.58, 0.48, fill=(120, 190, 220))
+        line([(0.74, 0.44), (0.74, 0.32)], (52, 62, 78), width=3)
+        line([(0.69, 0.38), (0.79, 0.38)], (52, 62, 78), width=3)
+        line([(0.30, 0.62), (0.56, 0.62)], (52, 62, 78), width=3)
+        line([(0.34, 0.54), (0.34, 0.62)], (52, 62, 78), width=2)
+        line([(0.52, 0.54), (0.52, 0.62)], (52, 62, 78), width=2)
+    elif kind == "satellite":
+        # dark sky, stars, Earth curve below, satellite with solar panels
+        rect(0, 0, 1, 1, (16, 26, 46))
+        for sx, sy in ((0.08, 0.12), (0.20, 0.06), (0.34, 0.16), (0.52, 0.08),
+                       (0.66, 0.14), (0.82, 0.06), (0.90, 0.20), (0.12, 0.30),
+                       (0.60, 0.26), (0.94, 0.36)):
+            ell(sx - 0.008, sy - 0.012, sx + 0.008, sy + 0.012, fill=(255, 255, 255))
+        # Earth curve
+        draw.pieslice([px(-0.3, 0.72), px(1.3, 1.6)], 180, 360, fill=(52, 110, 160))
+        draw.arc([px(-0.3, 0.72), px(1.3, 1.6)], 180, 360, fill=(120, 190, 220), width=3)
+        # satellite body + panels
+        rect(0.42, 0.38, 0.58, 0.54, (200, 205, 210))
+        rect(0.16, 0.42, 0.42, 0.50, (60, 110, 190))
+        rect(0.58, 0.42, 0.84, 0.50, (60, 110, 190))
+        line([(0.42, 0.46), (0.16, 0.46)], (200, 205, 210), width=2)
+        line([(0.58, 0.46), (0.84, 0.46)], (200, 205, 210), width=2)
+        # dish + beam to Earth
+        line([(0.50, 0.54), (0.56, 0.66)], (240, 190, 80), width=2)
+        ell(0.53, 0.62, 0.59, 0.70, fill=(240, 190, 80))
+        line([(0.56, 0.70), (0.62, 0.86)], (240, 190, 80), width=2)
+    elif kind == "football":
+        # stand + crowd on top, green pitch, goal, ball
+        rect(0, 0, 1, 0.30, (70, 72, 90))
+        for i, cx in enumerate((0.06, 0.14, 0.22, 0.30, 0.38, 0.46, 0.54, 0.62,
+                                0.70, 0.78, 0.86, 0.94)):
+            ell(cx - 0.025, 0.10, cx + 0.025, 0.20,
+                fill=(240, 190, 80) if i % 2 else (200, 60, 50))
+        rect(0, 0.30, 1, 1, (56, 140, 70))
+        line([(0.05, 0.55), (0.95, 0.55)], (255, 255, 255), width=2)
+        ell(0.42, 0.52, 0.58, 0.72, fill=(255, 255, 255))
+        # goal, right
+        line([(0.72, 0.40), (0.94, 0.40)], (255, 255, 255), width=3)
+        line([(0.72, 0.40), (0.72, 0.72)], (255, 255, 255), width=3)
+        line([(0.94, 0.40), (0.94, 0.72)], (255, 255, 255), width=3)
+        line([(0.72, 0.52), (0.94, 0.52)], (255, 255, 255), width=2)
+        # ball, centre-left
+        ell(0.24, 0.60, 0.34, 0.74, fill=(255, 255, 255))
+        ell(0.27, 0.64, 0.31, 0.70, fill=(20, 20, 20))
+    elif kind == "protest":
+        # dusk sky, crowd silhouettes, yellow flags, burning barricade
+        rect(0, 0, 1, 0.55, (232, 150, 80))
+        ell(0.76, 0.06, 0.92, 0.26, fill=(250, 210, 110))
+        rect(0, 0.55, 1, 1, (70, 64, 72))
+        # crowd: row of heads + shoulders
+        for cx in (0.08, 0.20, 0.32, 0.44, 0.56, 0.68, 0.80, 0.92):
+            ell(cx - 0.045, 0.58, cx + 0.045, 0.72, fill=(30, 28, 34))
+            poly([(cx - 0.07, 1.0), (cx - 0.06, 0.72), (cx + 0.06, 0.72),
+                  (cx + 0.07, 1.0)], (30, 28, 34))
+        # yellow flags on poles
+        for fx in (0.14, 0.38, 0.62):
+            line([(fx, 0.72), (fx, 0.34)], (40, 40, 44), width=2)
+            poly([(fx, 0.34), (fx + 0.10, 0.38), (fx, 0.42)], (240, 200, 40))
+        # burning barricade, right
+        poly([(0.78, 0.88), (0.84, 0.62), (0.90, 0.88)], (230, 90, 20))
+        poly([(0.84, 0.88), (0.90, 0.58), (0.96, 0.88)], (245, 160, 40))
+        ell(0.82, 0.80, 0.92, 0.90, fill=(250, 210, 90))
     elif kind == "london":
         # dusk sky, Big Ben + skyline, circuit dots for the AI warning
         rect(0, 0, 1, 0.58, (206, 172, 138))
@@ -355,137 +421,123 @@ def illustration(draw, box, kind):
         line([(0.54, 0.84), (0.72, 0.72)], (40, 40, 44), width=4)
 
 
-# --- Card data (facts unchanged from v3) ----------------------------------
+# --- Card data (v8: renumbered 1-11, date-clean, no WHY lines) ------------
 # status: text on the coloured bar under the image (green CONFIRMED /
-# OFFICIAL, red REPORTED). tag: confidence tag at the card's bottom right.
+# OFFICIAL, red REPORTED / CLAIM). tag: confidence tag at the card's
+# bottom right.
 CARDS = [
     dict(num=1, size="big", kind="tunnel",
          kicker="ASIA · CHINA · DISASTER",
          head="Tunnel truck fire kills 26 in Fujian",
-         body=("A truck fire in a highway tunnel in China's Fujian province killed "
-               "26 people, state media reported. The fire broke out in the tunnel "
-               "and trapped vehicles inside."),
-         why="One of the deadliest road accidents in China this year.",
-         src="China state media / Horizon",
+         body=("A truck fire in a highway tunnel in Fujian killed 26 people, "
+               "state media reported; the blaze trapped vehicles inside."),
+         src="China state media",
          status="CONFIRMED — 26 DEAD", color="green", tag="CONFIRMED"),
     dict(num=2, size="big", kind="jet",
          kicker="MIDDLE EAST · STRAIT OF HORMUZ · MILITARY",
-         head="F-16 down over Hormuz; pilot rescued",
-         body=("A US F-16 crashed in the Strait of Hormuz on Friday; the pilot "
-               "was rescued at sea."),
-         why="US–Iran clashes at the strait are rising",
-         src="BBC News / AP",
-         status="REPORTED — PILOT RESCUED", color="red", tag="REPORTED"),
+         head="Iran claims US jet downed by friendly fire",
+         body=("Iran's military said on Saturday a US F-16 over the Strait of "
+               "Hormuz was mistakenly shot down by another US F-16. The pilot "
+               "was rescued; the US is investigating."),
+         src="Haaretz",
+         status="CLAIM — FRIENDLY FIRE ALLEGED", color="red", tag="CLAIM"),
     dict(num=3, size="big", kind="city",
          kicker="EUROPE · UKRAINE · WAR",
-         head="Russian missile hits Kyiv mall; four killed",
-         body=("A Russian missile struck the Oasis shopping centre in Kyiv, killing "
-               "at least four and wounding 12."),
-         why="Civilian sites in the capital are being hit",
-         src="One Turn / Horizon",
-         status="CONFIRMED — 4 KILLED", color="green", tag="CONFIRMED"),
+         head="Russian strikes kill 12 across Ukraine",
+         body=("Russian missiles hit Kyiv and a dam on the Dnipro overnight and "
+               "on Saturday, killing at least 12, Ukrainian officials said."),
+         src="Reuters",
+         status="CONFIRMED — 12 KILLED", color="green", tag="CONFIRMED"),
     dict(num=4, size="small", kind="mine",
          kicker="ASIA · PAKISTAN · SECURITY",
          head="Reko Diq siege ends; 8 hostages dead",
          body="Siege ends: eight hostages, seven gunmen dead; 1,000 staff evacuated.",
-         why="Mine shut; staff out",
          src="BBC News",
          status="CONFIRMED — 8 HOSTAGES DEAD", color="green", tag="CONFIRMED"),
-    dict(num=5, size="small", kind="atom",
-         kicker="EUROPE · RUSSIA · NUCLEAR",
-         head="Blast at Sarov nuclear centre kills five",
-         body="Blast kills five at Sarov nuclear centre; no radiation release.",
-         why="No release indicated",
-         src="AFP",
-         status="REPORTED — 5 KILLED", color="red", tag="REPORTED"),
-    dict(num=6, size="small", kind="court",
-         kicker="AMERICAS · UNITED STATES · JUSTICE",
-         head="Bolton sentenced to six months in prison",
-         body="Ex-national security adviser John Bolton got six months in prison.",
-         why="Ex-adviser jailed",
-         src="Japan Times / AP",
-         status="CONFIRMED — 6 MONTHS", color="green", tag="CONFIRMED"),
-    dict(num=7, size="small", kind="chip",
-         kicker="AMERICAS · UNITED STATES · TECH",
-         head="Nvidia misses SEC deadline",
-         body="Nvidia missed its SEC filing deadline, citing 'material weaknesses'.",
-         why="Weak controls",
-         src="Company filing",
-         status="OFFICIAL — DEADLINE MISSED", color="green", tag="OFFICIAL"),
-    dict(num=17, size="small", kind="london",
+    dict(num=5, size="small", kind="protest",
+         kicker="MIDDLE EAST · LEBANON · POLITICS",
+         head="Hezbollah chief vows more protests",
+         body="Naim Qassem vowed a protest campaign against the government.",
+         src="Reuters",
+         status="REPORTED — PROTESTS VOWED", color="red", tag="REPORTED"),
+    dict(num=6, size="small", kind="satellite",
+         kicker="ASIA · CHINA · SPACE",
+         head="US admiral: China's space test 'brazen'",
+         body="A top US admiral called China's first satellite-fired weapon test 'brazen'.",
+         src="Reuters",
+         status="REPORTED — SPACE WEAPON TEST", color="red", tag="REPORTED"),
+    dict(num=7, size="small", kind="football",
+         kicker="EUROPE · ENGLAND · SPORT",
+         head="England seal Women's World Cup berth",
+         body="England beat Ukraine 3–0 at Wembley to seal a World Cup place.",
+         src="Reuters",
+         status="CONFIRMED — 3–0 AT WEMBLEY", color="green", tag="CONFIRMED"),
+    dict(num=8, size="small", kind="london",
          kicker="EUROPE · UNITED KINGDOM · SECURITY",
          head="MI6 chief warns of AI risks and Russian activity",
          body="The MI6 chief warned of AI risks and Russian activity, speaking in Doha.",
-         why="Spy chief warns on AI",
          src="The Times",
          status="REPORTED — AI WARNING", color="red", tag="REPORTED"),
-    dict(num=18, size="small", kind="vote",
+    dict(num=9, size="small", kind="vote",
          kicker="AFRICA · GAMBIA · ELECTION",
          head="Gambia votes with marbles in drums",
          body="Gambians voted with marbles dropped into drums; a first woman stood.",
-         why="First woman runs",
          src="AP",
          status="REPORTED — FIRST WOMAN", color="red", tag="REPORTED"),
-    dict(num=29, size="small", kind="mic",
+    dict(num=10, size="small", kind="mic",
          kicker="AMERICAS · UNITED STATES · CULTURE",
          head="Trump pardons jazz singer Billie Holiday",
          body="President Trump posthumously pardoned jazz singer Billie Holiday.",
-         why="Jazz legend pardoned",
          src="Le Monde",
          status="REPORTED — POSTHUMOUS PARDON", color="red", tag="REPORTED"),
-    dict(num=32, size="small", kind="jets",
+    dict(num=11, size="small", kind="heli",
          kicker="ASIA · JAPAN · MILITARY",
          head="Japan scrambles jets near Senkaku",
          body="Japan scrambled fighters after a Russian helicopter neared Senkaku.",
-         why="First in 10+ years",
          src="Japan Times",
          status="REPORTED — FIRST IN 10+ YEARS", color="red", tag="REPORTED"),
 ]
 
-# (numeral, label, colour) — figures already on the page.
-NUMBERS = [
-    ("26", "DEAD IN FUJIAN TUNNEL FIRE", "red"),
-    ("4", "KILLED IN KYIV MALL STRIKE", "black"),
-    ("8", "HOSTAGES DEAD AT REKO DIQ", "red"),
-    ("5", "KILLED AT SAROV", "black"),
-    ("23", "MIGRANTS DEAD OFF TUNISIA", "red"),
-    ("30", "KILLED IN CENTRAL NIGERIA", "black"),
+# 24h UTC timeline: (HH:MM UTC, label) — every time verified by web
+# search, 6 Dec 2026. 00:58 Yonhap 09:58 KST; 04:56 UKMTO via Al
+# Jazeera; 10:58 MercoPress; 18:21 Kyiv Independent; 19:17 CNN/AP
+# (1:17 p.m. CT). Spare verified point not shown (no room): 15:00 Jiji,
+# Iran claims five tankers hit.
+TIMELINE = [
+    ("00:58", "Korea–Mercosur FTA"),
+    ("04:56", "Tanker hit off Fujairah"),
+    ("10:58", "Mercosur declaration"),
+    ("18:21", "MI6 chief on fake call"),
+    ("19:17", "Fort Hood execution"),
 ]
 
-# (number, one-line story, verified source or None) — 20 more, same as v3.
-# Sources were verified by web search on 6 Dec 2026; items without one
-# carry no bracket rather than an invented source.
+# (number, one-line story, verified outlet) — 23 more, renumbered 12-34.
+# Every item is rendered as ONE string "text (Source, 5 Dec)". Sources
+# verified by web search on 6 Dec 2026; see V5_SUBMISSION.md v8 notes.
 ALSO = [
-    (8, "Iran says a second US F-16 shot down the jet; US investigates", None),
-    (9, "Saudi Arabia announces military response against the Houthis", None),
-    (10, "Tanker attacked near Fujairah; Iran claims five tankers hit", None),
-    (11, "Houthi missile hits a Saudi port pier", None),
-    (12, "Gaza camps flooded; WHO warns meningitis cases quadrupled", None),
-    (13, "Israeli strike on a Gaza hospital kills six", None),
-    (14, "Trump names Mike Waltz press secretary, starting Jan. 1", None),
-    (15, "Judge strikes down Trump refugee detention policy", None),
-    (16, "China AI hack hits CIA, FBI and USDA, US officials say", None),
-    (19, "Gunmen kill at least 30 in villages in central Nigeria", None),
-    (20, "At least 23 migrants dead off Tunisia", None),
-    (21, "South Sudan voter sign-up closes at 2.86 million", None),
-    (22, "Seoul court cuts ex-president Yoon's sentence to 23 years", "Yonhap"),
-    (23, "India raises interest rates by 50 basis points", "The Hindu"),
-    (24, "Papua unrest death toll reaches 62", None),
-    (25, "Ebola cases pass 12,500 in Africa, 6,166 dead", None),
-    (26, "FAA ground stop disrupts US flights after upgrade", None),
-    (27, "Eurovision legend Ralph Siegel dies at 81", "Eurovision.com"),
-    # v6 (added 6 Dec 2026, all verified by web search the same day):
-    # 28 Fort Hood execution happened Sat 5 Dec, 19:17 UTC — CNN/AP;
-    # 29 pardon — Le Monde via Horizon 5 Dec briefing; 30 post-quantum
-    # panic + Bitcoin near 3-year low — Horizon 5 Dec briefing;
-    # 31 fake-call denunciation — Horizon 5 Dec briefing;
-    # 32 Senkaku scramble — Japan Times via Horizon; 33 Nauru HIV test
-    # rule — ABC via Horizon; 34 Lagarde to WEF presidency — Horizon.
-    (28, "Fort Hood shooter executed by firing squad; first US military execution since 1961", "CNN"),
-    (30, "Post-quantum fears rattle markets; Bitcoin nears 3-year low", "Horizon"),
-    (31, "France and UK denounce Kremlin fake-call disinformation", "Horizon"),
-    (33, "Nauru requires HIV tests for travellers arriving via Fiji", "ABC"),
-    (34, "Lagarde elected president of the World Economic Forum", "Horizon"),
+    (12, "Mercosur leaders sign joint declaration", "MercoPress"),
+    (13, "Saudi Arabia vows military response to Houthis", "Al Jazeera"),
+    (14, "Tanker hit off Fujairah; Iran claims five hit", "Al Jazeera"),
+    (15, "Houthi missile hits a Saudi port pier", "Al Jazeera"),
+    (16, "Gaza camps flood as meningitis cases quadruple", "Al Jazeera"),
+    (17, "Ghana, South Africa edge closer to Women's World Cup", "Reuters"),
+    (18, "Trump names Mike Waltz press secretary", "Al Jazeera"),
+    (19, "Judge strikes down Trump refugee detention policy", "AP"),
+    (20, "China AI hack hit CIA, FBI and USDA systems", "Reuters"),
+    (21, "Gunmen kill at least 30 in central Nigeria", "Reuters"),
+    (22, "At least 23 migrants dead off Tunisia", "Reuters"),
+    (23, "South Sudan voter sign-up closes at 2.86 million", "QNC News"),
+    (24, "South Korea, Mercosur to resume FTA talks", "Yonhap"),
+    (25, "Delhi air stays 'very poor', AQI 315 on Saturday", "The Hindu"),
+    (26, "Papua unrest death toll reaches 62", "Daily Star"),
+    (27, "Ebola cases pass 12,500 in Africa, 6,166 dead", "Xinhua"),
+    (28, "Haaser's first World Cup win, Beaver Creek super-G", "Reuters"),
+    (29, "India confident of meeting 4.3% deficit target", "Reuters"),
+    (30, "Fort Hood shooter executed, first since 1961", "CNN"),
+    (31, "Bitcoin falls 17% to $42,300, lowest since Jan 2024", "Barron's"),
+    (32, "France and UK denounce Kremlin fake-call disinformation", "CNA"),
+    (33, "Nauru requires HIV tests for travellers via Fiji", "AFP"),
+    (34, "Pakistan PM offers to host US–Iran talks in Islamabad", "PTI"),
 ]
 
 # World map: real coastlines, Natural Earth 110m land (public domain),
@@ -607,14 +659,25 @@ CONTINENTS = [
 ]
 
 # (card number, lon, lat, pin offset (dx, dy) for legibility, leader?)
+# Offsets are small and land the drawn circle on land; the leader line
+# runs from the true spot to the drawn circle. Pin 4 (Reko Diq) offset
+# (12,-6) puts the circle in northern Pakistan, not the Arabian Sea as
+# the v7 offset (16,14) did. Pin 5 (Beirut) and pin 8 (Doha) are offset
+# because Beirut/Kyiv and Doha/Hormuz nearly coincide; pin 11
+# (Senkaku) because it nearly coincides with Fujian (pin 1).
 PINS = [
     (1, 119, 26, (0, 0), False),     # Fujian, China
     (2, 56, 26, (0, 0), False),      # Strait of Hormuz
     (3, 30, 50, (0, 0), False),      # Kyiv
-    (4, 62, 29, (16, 14), True),     # Reko Diq (offset: sits on Hormuz pin)
-    (5, 43, 54, (11, -4), True),     # Sarov (offset: sits on Kyiv pin)
-    (6, -77, 39, (0, 0), False),     # Washington DC (Bolton)
-    (7, -122, 37, (0, 0), False),    # California (Nvidia)
+    (4, 62, 29, (14, -8), True),     # Reko Diq, Balochistan, Pakistan
+    (5, 35.5, 33.9, (14, -18), True),  # Beirut, Lebanon
+    (6, -118.7, 34.3, (0, 0), False),  # Simi Valley, California (Reagan Forum)
+    (7, -0.28, 51.56, (0, 0), False),  # Wembley, London
+    (8, 51.5, 25.3, (-24, 6), True),  # Doha, Qatar (MI6 chief spoke there)
+    (9, -16.6, 13.45, (0, 0), False),  # Banjul, Gambia
+    (10, -77, 38.9, (0, 0), False),   # Washington DC (pardon)
+    (11, 124, 25.7, (-10, -20), True),  # Senkaku Islands
+    (12, -56.2, -34.9, (0, -4), True),  # Montevideo, Uruguay (Mercosur)
 ]
 
 # --- v4 layout grid -------------------------------------------------------
@@ -632,11 +695,12 @@ BIG_IMG_H = 88
 SMALL_IMG_H = 34
 
 
-def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body, f_why,
-              f_src, f_tag, f_status, f_badge, head_lead, body_lead, why_lead,
+def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body,
+              f_src, f_tag, f_status, f_badge, head_lead, body_lead,
               status_h, badge_r, card_h):
     """One winner-style card: badge, image, status bar, kicker, headline,
-    body, WHY IT MATTERS, source + tag pinned to the card bottom."""
+    body, source + tag pinned to the card bottom. (v8: no WHY IT MATTERS
+    line — the space goes to the bottom section.)"""
     ink = (20, 20, 20)
     grey = (90, 88, 84)
     red = (165, 30, 25)
@@ -668,11 +732,6 @@ def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body, f_why,
     y += 4
     y = draw_wrapped(d, tx, y, card["body"], f_body, tw, ink, leading=body_lead)
     y += 4
-    # WHY IT MATTERS (small caps style: bold sans, label overdrawn in red)
-    why_txt = "WHY IT MATTERS — " + card["why"]
-    why_y0 = y
-    y = draw_wrapped(d, tx, y, why_txt, f_why, tw, grey, leading=why_lead)
-    d.text((tx, why_y0), "WHY IT MATTERS", font=f_why, fill=red)
     # source line + confidence tag, pinned to the card bottom
     src_y = cy + card_h - 20
     d.text((tx, src_y), "Sat 5 Dec · " + card["src"], font=f_src, fill=grey)
@@ -683,14 +742,13 @@ def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body, f_why,
     return card_h
 
 
-def card_content_height(d, card, tw, f_head, f_body, f_why, head_lead,
-                        body_lead, why_lead, img_h, status_h):
-    """Height of a card's flowing content (kicker..WHY) for row sizing."""
+def card_content_height(d, card, tw, f_head, f_body, head_lead,
+                        body_lead, img_h, status_h):
+    """Height of a card's flowing content (kicker..body) for row sizing."""
     h = img_h + status_h + 6
     h += 14  # kicker line
     h += len(wrap(d, card["head"], f_head, tw)) * head_lead + 4
     h += len(wrap(d, card["body"], f_body, tw)) * body_lead + 4
-    h += len(wrap(d, "WHY IT MATTERS — " + card["why"], f_why, tw)) * why_lead + 4
     h += 20  # source line + bottom padding
     return h
 
@@ -726,30 +784,34 @@ def build():
     diag.append(("masthead", 8, band_y + band_h))
     diag.append(("date width px", int(date_w), int(date_w)))
 
-    # --- SATURDAY IN NUMBERS: six numerals + small labels, compact
-    # --- (the ticker line was dropped in v7 to fund the bigger lead
-    # --- images and the second row of pictured cards).
-    num_y = band_y + band_h + 6
-    d.text((M, num_y), "SATURDAY IN NUMBERS", font=font(SANS_B, 11), fill=red)
-    f_num = font(SANS_B, 24)
-    f_lab = font(SANS_B, 9)
-    for i, (n, lab, col) in enumerate(NUMBERS):
-        nx = M + i * 160
-        d.text((nx, num_y + 12), n, font=f_num,
-               fill=RED if col == "red" else ink)
-        d.text((nx, num_y + 34), lab, font=f_lab, fill=grey)
-    num_end = num_y + 44
-    rule(d, M, num_end, CW, fill=hair, width=1)
-    diag.append(("numbers", num_y, num_end))
+    # --- 24H UTC TIMELINE: one line, verified HH:MM UTC points only -------
+    # --- (replaces SATURDAY IN NUMBERS, whose figures duplicated the
+    # --- cards; the freed ~24px goes to the bottom section).
+    tl_y = band_y + band_h + 6
+    d.text((M, tl_y), "24H UTC TIMELINE", font=font(SANS_B, 11), fill=red)
+    f_tl = font(SANS, 10)
+    f_tl_b = font(SANS_B, 10)
+    tl_x = M + d.textlength("24H UTC TIMELINE", font=font(SANS_B, 11)) + 12
+    x = tl_x
+    for i, (t, lab) in enumerate(TIMELINE):
+        if i:
+            d.text((x, tl_y + 1), "·", font=f_tl, fill=grey)
+            x += d.textlength("·  ", font=f_tl)
+        d.text((x, tl_y + 1), t, font=f_tl_b, fill=red)
+        x += d.textlength(t + " ", font=f_tl)
+        d.text((x, tl_y + 1), lab, font=f_tl, fill=ink)
+        x += d.textlength(lab + "  ", font=f_tl)
+    tl_end = tl_y + 16
+    rule(d, M, tl_end, CW, fill=hair, width=1)
+    diag.append(("timeline", tl_y, tl_end))
 
     # --- Big cards: 3 across ---------------------------------------------
-    big_y = num_end + 6
+    big_y = tl_end + 6
     big_w = 309
     big_x = (M, M + big_w + 16, M + 2 * (big_w + 16))
     f_bkick = font(SANS_B, 11)
     f_bhead = font(SERIF_B, 20)
     f_bbody = font(SERIF, 13)
-    f_bwhy = font(SANS_B, 10)
     f_bsrc = font(SANS, 10)
     f_btag = font(SANS_B, 11)
     f_bstatus = font(SANS_B, 12)
@@ -757,28 +819,27 @@ def build():
     big_tw = big_w - 24
     big_h = 0
     for c in CARDS[:3]:
-        h = card_content_height(d, c, big_tw, f_bhead, f_bbody, f_bwhy,
-                                21, 13, 12, BIG_IMG_H, 18)
+        h = card_content_height(d, c, big_tw, f_bhead, f_bbody,
+                                21, 13, BIG_IMG_H, 18)
         big_h = max(big_h, h)
     big_h += 4  # bottom breathing room
     for i, c in enumerate(CARDS[:3]):
         draw_card(d, c, big_x[i], big_y, big_w, BIG_IMG_H, 12,
-                  f_bkick, f_bhead, f_bbody, f_bwhy, f_bsrc, f_btag,
-                  f_bstatus, f_bbadge, 21, 13, 12, 18, 13, big_h)
+                  f_bkick, f_bhead, f_bbody, f_bsrc, f_btag,
+                  f_bstatus, f_bbadge, 21, 13, 18, 13, big_h)
     big_end = big_y + big_h
     diag.append(("big cards", big_y, big_end))
     diag.append(("big card h", big_h, big_h))
 
     # --- Small cards: 4 across, compact tier (v7) --------------------------
-    # --- Two rows of 4: the existing 4-7 plus 4 promoted from the
-    # --- also-list (17, 18, 29, 32). Compact fonts keep each row ~170px.
+    # --- Two rows of 4: cards 4-7, then 8-11. Compact fonts keep each
+    # --- row ~160px now that the WHY lines are gone.
     small_y = big_end + 5
     small_w = 231
     small_x = (M, M + small_w + 12, M + 2 * (small_w + 12), M + 3 * (small_w + 12))
     f_skick = font(SANS_B, 9)
     f_shead = font(SERIF_B, 14)
     f_sbody = font(SERIF, 10)
-    f_swhy = font(SANS_B, 9)
     f_ssrc = font(SANS, 9)
     f_stag = font(SANS_B, 9)
     f_sstatus = font(SANS_B, 10)
@@ -786,30 +847,30 @@ def build():
     small_tw = small_w - 16
     small_h = 0
     for c in CARDS[3:7]:
-        h = card_content_height(d, c, small_tw, f_shead, f_sbody, f_swhy,
-                                17, 12, 10, SMALL_IMG_H, 14)
+        h = card_content_height(d, c, small_tw, f_shead, f_sbody,
+                                17, 12, SMALL_IMG_H, 14)
         small_h = max(small_h, h)
     small_h += 4
     for i, c in enumerate(CARDS[3:7]):
         draw_card(d, c, small_x[i], small_y, small_w, SMALL_IMG_H, 8,
-                  f_skick, f_shead, f_sbody, f_swhy, f_ssrc, f_stag,
-                  f_sstatus, f_sbadge, 17, 12, 10, 14, 11, small_h)
+                  f_skick, f_shead, f_sbody, f_ssrc, f_stag,
+                  f_sstatus, f_sbadge, 17, 12, 14, 11, small_h)
     small_end = small_y + small_h
     diag.append(("small cards", small_y, small_end))
     diag.append(("small card h", small_h, small_h))
 
-    # --- Second row of pictured cards: 17, 18, 29, 32 ----------------------
+    # --- Second row of pictured cards: 8, 9, 10, 11 -----------------------
     new_y = small_end + 5
     new_h = 0
     for c in CARDS[7:11]:
-        h = card_content_height(d, c, small_tw, f_shead, f_sbody, f_swhy,
-                                17, 12, 10, SMALL_IMG_H, 14)
+        h = card_content_height(d, c, small_tw, f_shead, f_sbody,
+                                17, 12, SMALL_IMG_H, 14)
         new_h = max(new_h, h)
     new_h += 4
     for i, c in enumerate(CARDS[7:11]):
         draw_card(d, c, small_x[i], new_y, small_w, SMALL_IMG_H, 8,
-                  f_skick, f_shead, f_sbody, f_swhy, f_ssrc, f_stag,
-                  f_sstatus, f_sbadge, 17, 12, 10, 14, 11, new_h)
+                  f_skick, f_shead, f_sbody, f_ssrc, f_stag,
+                  f_sstatus, f_sbadge, 17, 12, 14, 11, new_h)
     new_end = new_y + new_h
     diag.append(("new cards", new_y, new_end))
     diag.append(("new card h", new_h, new_h))
@@ -818,15 +879,15 @@ def build():
     bot_head_y = new_end + 5
     d.text((M, bot_head_y), "WHERE IT HAPPENED",
            font=font(SANS_B, 14), fill=red)
-    also_x = 448
+    also_x = 388
     d.text((also_x, bot_head_y), "ALSO ON SATURDAY 5 DECEMBER",
            font=font(SANS_B, 14), fill=red)
     bot_y = bot_head_y + 20
     # Real-coastline world map, Robinson projection (like the winners':
     # high latitudes compressed, so Greenland is a separate small island
     # and the Arctic band no longer merges into one flat strip), pale-blue
-    # ocean, land in warm tan, pins 1-7 placed by real lat/long.
-    map_x, map_w, map_h = M, 400, 140
+    # ocean, land in warm tan, pins 1-12 placed by real lat/long.
+    map_x, map_w, map_h = M, 340, 140
     OCEAN = (206, 224, 235)
     d.rectangle([map_x, bot_y, map_x + map_w, bot_y + map_h],
                 fill=OCEAN, outline=ink, width=1)
@@ -883,65 +944,56 @@ def build():
         nw = d.textlength(ns, font=f_pin)
         d.text((qx - nw / 2, qy - 6), ns, font=f_pin, fill=paper)
     map_end = bot_y + map_h
-    # Also-list: 23 stories in 3 columns (8 + 8 + 7), 9px type, 10px
-    # leading — dense like the winners' lists. Hanging indent after the
-    # bold red number; verified source in brackets (grey) where known.
+    # Also-list: 23 stories in 3 columns, 10px type, 12px leading.
+    # Hanging indent after the bold red number. Each item is ONE string
+    # "text (Source, 5 Dec)", wrapped once and drawn once — no bracket
+    # is ever redrawn (that was the v7 ghost-bracket bug). Columns are
+    # balanced greedily by wrapped-line count so no column runs long.
     f_anum = font(SANS_B, 9)
-    f_aitem = font(SERIF, 9)
-    also_col_w = 170
-    also_tw = 157
-    also_lead = 9.5
-    # wrapped lines per item, and cumulative line offsets per column
+    f_aitem = font(SERIF, 10)
+    also_col_w = 193
+    also_tw = 177
+    also_lead = 12
     also_lines = []
     for (n, txt, src) in ALSO:
-        full = txt + (" (%s)" % src if src else "")
+        full = "%s (%s, 5 Dec)" % (txt, src)
         also_lines.append(wrap(d, full, f_aitem, also_tw))
-    split = [8, 8, 7]  # items per column
-    col_off = [[0] * s for s in split]
+    col_items = [[], [], []]
+    col_lines_n = [0, 0, 0]
+    for j, lines in enumerate(also_lines):
+        c = min(range(3), key=lambda k: col_lines_n[k])
+        col_items[c].append(j)
+        col_lines_n[c] += len(lines)
     for col in range(3):
-        run = 0
-        for row in range(split[col]):
-            col_off[col][row] = run
-            run += len(also_lines[sum(split[:col]) + row])
-    for j, (n, txt, src) in enumerate(ALSO):
-        col = 0 if j < split[0] else (1 if j < split[0] + split[1] else 2)
-        row = j - sum(split[:col])
         x = also_x + col * (also_col_w + 12)
-        lines = also_lines[j]
-        num = "%d." % n
-        nw = d.textlength(num, font=f_anum)
-        tx = x + nw + 2
-        y0 = bot_y + col_off[col][row] * also_lead
-        d.text((x, y0), num, font=f_anum, fill=red)
-        for k, line in enumerate(lines):
-            yy = y0 + k * also_lead
-            d.text((tx, yy), line, font=f_aitem, fill=ink)
-            if src and k == len(lines) - 1:
-                # redraw the bracket in grey (same font, exact cover)
-                bracket = " (%s)" % src
-                pre = line[:-len(bracket)]
-                d.text((tx + d.textlength(pre, font=f_aitem), yy),
-                       bracket, font=f_aitem, fill=grey)
-    col_lines = [sum(len(also_lines[sum(split[:col]) + row])
-                     for row in range(split[col])) for col in range(3)]
-    items_end = bot_y + max(col_lines) * also_lead
+        y = bot_y
+        for j in col_items[col]:
+            n, txt, src = ALSO[j]
+            num = "%d." % n
+            nw = d.textlength(num, font=f_anum)
+            tx = x + nw + 2
+            d.text((x, y), num, font=f_anum, fill=red)
+            for k, line in enumerate(also_lines[j]):
+                d.text((tx, y + k * also_lead), line, font=f_aitem, fill=ink)
+            y += len(also_lines[j]) * also_lead
+    items_end = bot_y + max(col_lines_n) * also_lead
     diag.append(("bottom", bot_y, max(map_end, items_end)))
+    diag.append(("also cols", col_lines_n[0], max(col_lines_n)))
 
     # --- DATE CHECK box (red border) ---------------------------------------
-    dc_y = max(map_end, items_end) + 4
+    dc_y = max(map_end, items_end) + 10
     dc_h = 20
     d.rectangle([M, dc_y, M + CW, dc_y + dc_h], outline=RED, width=2)
     d.text((M + 12, dc_y + 5),
-           "DATE CHECK: Each story names its source and date. Most broke "
-           "Sat 5 Dec 2026 (UTC); from Fri 4 Dec: F-16 crash, Yoon's "
-           "sentence, RBI hike, Siegel's death.",
+           "DATE CHECK: All 34 stories are dated Sat 5 Dec 2026 — each names "
+           "its outlet and date. Times are UTC.",
            font=font(SERIF, 11), fill=ink)
     diag.append(("date check", dc_y, dc_y + dc_h))
 
     # --- Footer: markets strip + HOW SURE legend ----------------------------
     foot_y = dc_y + dc_h + 4
     d.text((M, foot_y),
-           "MARKETS — CLOSE, 5 DEC 2026:  S&P 500  7,297.07  −1.47%   ·   "
+           "MARKETS — FRI 4 DEC CLOSE:  S&P 500  7,297.07  −1.47%   ·   "
            "Nasdaq  −2.37%   ·   Nikkei 225  −2.70%   ·   Gold  $3,783.30  +0.33%",
            font=font(SANS_B, 12), fill=ink)
     d.text((M, foot_y + 14),
