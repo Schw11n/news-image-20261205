@@ -520,7 +520,7 @@ def build():
     d.text((rx, band_y + 8), "27 STORIES", font=font(SANS_B, 18), fill=BRIGHT_RED)
     d.text((rx, band_y + 30), "6 CONTINENTS · 7 PICTURED",
            font=font(SANS, 11), fill=paper)
-    d.text((rx, band_y + 46), "ALL DATED 5 DEC · TIMES UTC",
+    d.text((rx, band_y + 46), "TIMES UTC",
            font=font(SANS, 11), fill=paper)
     diag.append(("masthead", 8, band_y + band_h))
     diag.append(("date width px", int(date_w), int(date_w)))
