@@ -14,15 +14,21 @@ stories; Thu 3 Dec 1st, 29 stories), replacing the v3 broadsheet grid:
   headline, body, WHY IT MATTERS line, source line, confidence tag at
   bottom right. 3 big cards across, then 4 smaller cards across.
 - Bottom: WHERE IT HAPPENED — simplified world map with numbered pins
-  1-7 — beside ALSO ON SATURDAY 5 DECEMBER, 20 more stories numbered
-  8-27, sources in brackets where verified by web search (MI6: The
+  1-7 — beside ALSO ON SATURDAY 5 DECEMBER, 27 more stories numbered
+  8-34, sources in brackets where verified by web search (MI6: The
   Times; Gambia: AP; Yoon: Yonhap; India rates: The Hindu; Siegel:
-  Eurovision.com). No source is invented: items without a verified
-  source carry no bracket.
+  Eurovision.com; v6 additions: Fort Hood — CNN; Billie Holiday pardon
+  — Le Monde; Senkaku scramble — Japan Times; Nauru HIV rule — ABC;
+  post-quantum, fake-call, Lagarde — Horizon 5 Dec briefing). No source
+  is invented: items without a verified source carry no bracket.
 - DATE CHECK box (red border) + footer legend + markets strip.
 
-Facts unchanged from v3: same 27 stories, headlines, bodies, sources,
-dates and market figures. Flat editorial-illustration style, no photos.
+Facts unchanged from v3 for the original 27 stories: same headlines,
+bodies, sources, dates and market figures. v6 adds 7 verified also-list
+stories (28-34) to reach 34 stories, matching the #1 entry's breadth;
+all 7 broke on Sat 5 Dec 2026 (UTC), so the honest DATE CHECK note
+(4 items from Fri 4 Dec) is unchanged. Flat editorial-illustration
+style, no photos.
 WHY IT MATTERS lines for cards 2-7 are grounded in their v3 bodies or
 plainly implied by them; the lead keeps its v3 sentence. No new facts.
 
@@ -363,6 +369,20 @@ ALSO = [
     (25, "Ebola cases pass 12,500 in Africa, 6,166 dead", None),
     (26, "FAA ground stop disrupts US flights after upgrade", None),
     (27, "Eurovision legend Ralph Siegel dies at 81", "Eurovision.com"),
+    # v6 (added 6 Dec 2026, all verified by web search the same day):
+    # 28 Fort Hood execution happened Sat 5 Dec, 19:17 UTC — CNN/AP;
+    # 29 pardon — Le Monde via Horizon 5 Dec briefing; 30 post-quantum
+    # panic + Bitcoin near 3-year low — Horizon 5 Dec briefing;
+    # 31 fake-call denunciation — Horizon 5 Dec briefing;
+    # 32 Senkaku scramble — Japan Times via Horizon; 33 Nauru HIV test
+    # rule — ABC via Horizon; 34 Lagarde to WEF presidency — Horizon.
+    (28, "Fort Hood shooter executed by firing squad; first US military execution since 1961", "CNN"),
+    (29, "Trump posthumously pardons jazz singer Billie Holiday", "Le Monde"),
+    (30, "Post-quantum fears rattle markets; Bitcoin nears 3-year low", "Horizon"),
+    (31, "France and UK denounce Kremlin fake-call disinformation", "Horizon"),
+    (32, "Japan scrambles fighters after Russian helicopter near Senkaku", "Japan Times"),
+    (33, "Nauru requires HIV tests for travellers arriving via Fiji", "ABC"),
+    (34, "Lagarde elected president of the World Economic Forum", "Horizon"),
 ]
 
 # World map: real coastlines, Natural Earth 110m land (public domain),
@@ -505,8 +525,8 @@ CARD_BG = (253, 251, 246)
 CARD_EDGE = (200, 198, 192)
 LAND = (222, 208, 175)
 LAND_EDGE = (150, 140, 120)
-BIG_IMG_H = 70
-SMALL_IMG_H = 50
+BIG_IMG_H = 64
+SMALL_IMG_H = 46
 
 
 def draw_card(d, card, cx, cy, w, img_h, pad, f_kick, f_head, f_body, f_why,
@@ -595,7 +615,7 @@ def build():
     date_w = d.textlength(date_txt, font=f_date)
     d.text((M, band_y + 12), date_txt, font=f_date, fill=paper)
     rx = 800
-    d.text((rx, band_y + 8), "27 STORIES", font=font(SANS_B, 18), fill=BRIGHT_RED)
+    d.text((rx, band_y + 8), "34 STORIES", font=font(SANS_B, 18), fill=BRIGHT_RED)
     d.text((rx, band_y + 30), "6 CONTINENTS · 7 PICTURED",
            font=font(SANS, 11), fill=paper)
     d.text((rx, band_y + 46), "TIMES UTC",
@@ -616,19 +636,19 @@ def build():
     # --- SATURDAY IN NUMBERS: six big numerals + small labels.
     num_y = tick_y + 8
     d.text((M, num_y), "SATURDAY IN NUMBERS", font=font(SANS_B, 11), fill=red)
-    f_num = font(SANS_B, 30)
+    f_num = font(SANS_B, 28)
     f_lab = font(SANS_B, 9)
     for i, (n, lab, col) in enumerate(NUMBERS):
         nx = M + i * 160
         d.text((nx, num_y + 16), n, font=f_num,
                fill=RED if col == "red" else ink)
-        d.text((nx, num_y + 48), lab, font=f_lab, fill=grey)
-    num_end = num_y + 60
+        d.text((nx, num_y + 44), lab, font=f_lab, fill=grey)
+    num_end = num_y + 56
     rule(d, M, num_end, CW, fill=hair, width=1)
     diag.append(("numbers", num_y, num_end))
 
     # --- Big cards: 3 across ---------------------------------------------
-    big_y = num_end + 8
+    big_y = num_end + 6
     big_w = 309
     big_x = (M, M + big_w + 16, M + 2 * (big_w + 16))
     f_bkick = font(SANS_B, 11)
@@ -655,7 +675,7 @@ def build():
     diag.append(("big card h", big_h, big_h))
 
     # --- Small cards: 4 across --------------------------------------------
-    small_y = big_end + 8
+    small_y = big_end + 6
     small_w = 231
     small_x = (M, M + small_w + 12, M + 2 * (small_w + 12), M + 3 * (small_w + 12))
     f_skick = font(SANS_B, 10)
@@ -682,7 +702,7 @@ def build():
     diag.append(("small card h", small_h, small_h))
 
     # --- Bottom: map (left) + also-list (right) ----------------------------
-    bot_head_y = small_end + 8
+    bot_head_y = small_end + 6
     d.text((M, bot_head_y), "WHERE IT HAPPENED",
            font=font(SANS_B, 14), fill=red)
     also_x = 448
@@ -750,27 +770,30 @@ def build():
         nw = d.textlength(ns, font=f_pin)
         d.text((qx - nw / 2, qy - 6), ns, font=f_pin, fill=paper)
     map_end = bot_y + map_h
-    # Also-list: 20 stories, 2 columns, 10px type, hanging indent after
-    # the bold red number; verified source in brackets (grey) where known.
+    # Also-list: 27 stories in 2 columns (14 + 13), 9.5px type, 10.5px
+    # leading — dense like the winners' lists, so 34 stories fit in the
+    # same bottom band. Hanging indent after the bold red number;
+    # verified source in brackets (grey) where known.
     f_anum = font(SANS_B, 10)
-    f_aitem = font(SERIF, 10)
+    f_aitem = font(SERIF, 9)
     also_col_w = 264
     also_tw = 251
-    also_lead = 12
+    also_lead = 10.5
     # wrapped lines per item, and cumulative line offsets per column
     also_lines = []
     for (n, txt, src) in ALSO:
         full = txt + (" (%s)" % src if src else "")
         also_lines.append(wrap(d, full, f_aitem, also_tw))
-    col_off = [[0] * 10, [0] * 10]
+    split = [14, 13]  # items per column
+    col_off = [[0] * split[0], [0] * split[1]]
     for col in range(2):
         run = 0
-        for row in range(10):
+        for row in range(split[col]):
             col_off[col][row] = run
-            run += len(also_lines[col * 10 + row])
+            run += len(also_lines[sum(split[:col]) + row])
     for j, (n, txt, src) in enumerate(ALSO):
-        col = j // 10
-        row = j % 10
+        col = 0 if j < split[0] else 1
+        row = j if col == 0 else j - split[0]
         x = also_x + col * (also_col_w + 16)
         lines = also_lines[j]
         num = "%d." % n
@@ -787,13 +810,13 @@ def build():
                 pre = line[:-len(bracket)]
                 d.text((tx + d.textlength(pre, font=f_aitem), yy),
                        bracket, font=f_aitem, fill=grey)
-    col_lines = [sum(len(also_lines[col * 10 + row]) for row in range(10))
-                 for col in range(2)]
+    col_lines = [sum(len(also_lines[sum(split[:col]) + row])
+                     for row in range(split[col])) for col in range(2)]
     items_end = bot_y + max(col_lines) * also_lead
     diag.append(("bottom", bot_y, max(map_end, items_end)))
 
     # --- DATE CHECK box (red border) ---------------------------------------
-    dc_y = max(map_end, items_end) + 8
+    dc_y = max(map_end, items_end) + 6
     dc_h = 24
     d.rectangle([M, dc_y, M + CW, dc_y + dc_h], outline=RED, width=2)
     d.text((M + 12, dc_y + 6),
@@ -804,7 +827,7 @@ def build():
     diag.append(("date check", dc_y, dc_y + dc_h))
 
     # --- Footer: markets strip + HOW SURE legend ----------------------------
-    foot_y = dc_y + dc_h + 6
+    foot_y = dc_y + dc_h + 4
     d.text((M, foot_y),
            "MARKETS — CLOSE, 5 DEC 2026:  S&P 500  7,297.07  −1.47%   ·   "
            "Nasdaq  −2.37%   ·   Nikkei 225  −2.70%   ·   Gold  $3,783.30  +0.33%",
